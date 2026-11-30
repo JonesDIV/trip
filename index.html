@@ -197,15 +197,17 @@ section.panel{display:grid;gap:18px;padding-top:18px;min-width:0}
 .dv-nav{display:flex;gap:6px;flex:0 0 auto}
 .sec{padding:14px 16px;border-top:1px solid var(--line);display:grid;gap:10px;min-width:0}
 .sec-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.journey{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;background:var(--paper);align-items:center}
+.journey{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;background:var(--paper);align-items:center}
 .jicon{width:28px;height:28px;border-radius:50%;background:var(--marigold-soft);color:var(--marigold-ink);display:grid;place-items:center}
 .jicon svg{width:15px;height:15px}
 .jbody{min-width:0;display:grid;gap:0}
 .jbody .jt{font-weight:600;font-size:15px;overflow-wrap:anywhere;line-height:1.3}
+.jbody .jt .fno{font-variant-numeric:tabular-nums;color:var(--peacock)}
 .jbody .jl{font-size:13px;color:var(--muted);overflow-wrap:anywhere;line-height:1.35}
 .jbody .jl .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px;background:var(--marigold)}
 .jbody .jl .dot.ok{background:var(--peacock)}
-.jbody .jn{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jlive{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:13px;font-weight:600;color:var(--peacock);background:var(--peacock-soft);border-radius:999px;padding:6px 11px;min-height:34px;white-space:nowrap}
+.jlive svg{width:14px;height:14px}
 .quick{display:grid;gap:8px}
 .quick textarea{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 12px;min-height:70px;resize:vertical;width:100%;min-width:0;font-size:16px}
 .quick-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -267,6 +269,27 @@ section.panel{display:grid;gap:18px;padding-top:18px;min-width:0}
 .exp .m{font-size:13px;color:var(--muted)}
 .exp .a{text-align:right;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
 .exp .a small{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+.conv{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:10px}
+.conv-row{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px}
+.conv-row input,.conv-row select{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 12px;width:100%;min-width:0;font-size:16px;min-height:46px}
+.conv-out{display:flex;gap:6px;flex-wrap:wrap}
+.conv-out b{background:var(--peacock-soft);color:var(--peacock);border-radius:999px;padding:5px 12px;font-weight:600;font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
+.fortiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ft{border-radius:var(--r);padding:12px;display:grid;gap:2px;min-width:0}
+.ft b{font-family:var(--f-display);font-weight:400;font-size:22px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ft small{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.ft-both{background:var(--marigold-soft)}.ft-0{background:var(--rani-soft)}.ft-1{background:var(--peacock-soft)}
+@media (max-width:420px){.fortiles{grid-template-columns:1fr}}
+.cat .pct{color:var(--muted);font-weight:400;font-size:12.5px;margin-left:4px}
+.rlegend{display:flex;gap:6px;flex-wrap:wrap}
+.rcols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rcol-h{font-family:var(--f-display);font-size:20px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+.rt{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:8px;padding:7px 0}
+.rt+.rt{border-top:1px solid var(--line)}
+.rt-from{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rt-to{display:flex;gap:4px;flex-wrap:wrap}
+.rt-to b,.rlegend b{border-radius:999px;padding:3px 10px;font-weight:600;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.p-inr{background:var(--rani-soft);color:var(--rani)}.p-thb{background:var(--peacock-soft);color:var(--peacock)}
 
 /* diary */
 .entry{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid}
@@ -343,71 +366,6 @@ section.panel{display:grid;gap:18px;padding-top:18px;min-width:0}
 .sync{display:inline-flex;align-items:center;gap:6px}
 .sync i{width:8px;height:8px;border-radius:50%;background:var(--peacock)}
 .sync.off i{background:var(--marigold)}
-/* flights: boarding-pass cards — route codes large, then a terminal / gate / seat strip */
-.flight{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid;min-width:0}
-.flight.gone{opacity:.72}
-.fl-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 14px;border-bottom:1.5px dashed var(--line);flex-wrap:wrap}
-.fl-id{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}
-.fl-no{font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums}
-.fl-air{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
-.fl-tr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.fl-route{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;padding:14px}
-.fl-end{display:grid;min-width:0}
-.fl-end.r{text-align:right}
-.fl-code{font-family:var(--f-display);font-size:clamp(28px,8vw,36px);line-height:1.05;overflow-wrap:anywhere}
-.flight.is-cancelled .fl-code{text-decoration:line-through;color:var(--muted)}
-.fl-time{font-variant-numeric:tabular-nums;font-weight:600;font-size:17px}
-.fl-time s{color:var(--muted);font-weight:400;margin-right:6px}
-.fl-time .late{color:var(--danger)}
-.fl-date{font-size:13px;color:var(--muted)}
-.fl-path{display:grid;justify-items:center;gap:2px;font-size:12px;color:var(--muted);white-space:nowrap}
-.fl-path svg{width:26px;height:26px;color:var(--rani)}
-.fl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
-.fl-grid>div{padding:9px 14px;display:grid;min-width:0;border-left:1px solid var(--line)}
-.fl-grid>div:first-child{border-left:0}
-.fl-grid b{font-family:var(--f-display);font-weight:400;font-size:26px;line-height:1.1;overflow-wrap:anywhere}
-.fl-grid b.unk{color:var(--muted);font-family:var(--f-body);font-size:15px;font-weight:500;line-height:1.9}
-.fl-grid .fl-gatecell b{color:var(--peacock)}
-.fl-note{padding:0 14px 12px;font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
-.fl-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);background:var(--paper)}
-.fl-when{display:grid;font-size:13.5px;color:var(--muted)}
-.fl-when strong{color:var(--ink);font-size:15px}
-.fl-acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.fl-links{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;padding:0 14px 12px}
-.fl-links a{color:var(--peacock);font-weight:600;text-underline-offset:3px}
-.st{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:3px 9px;white-space:nowrap}
-.st.scheduled{background:var(--line);color:var(--muted)}
-.st.ontime,.st.landed{background:var(--peacock-soft);color:var(--peacock)}
-.st.delayed{background:var(--marigold-soft);color:var(--marigold-ink)}
-.st.boarding{background:var(--rani);color:var(--on-accent)}
-.st.departed{background:var(--iris);color:var(--on-accent)}
-.st.cancelled{background:var(--danger);color:var(--on-accent)}
-.fl-mini{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer}
-.fl-mini svg{width:20px;height:20px;color:var(--rani)}
-.fl-mini .t{font-weight:600;overflow-wrap:anywhere}
-.fl-mini .m{font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
-.fl-keynote{display:grid;gap:8px}
-.fl-keynote strong{color:var(--ink)}
-.fl-legs{display:grid;gap:0;padding:0 14px 14px}
-.fl-leg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}
-.fl-leg .n{width:24px;height:24px;border-radius:50%;background:var(--rani-soft);color:var(--rani);display:grid;place-items:center;font-size:12.5px;font-weight:700}
-.fl-leg .lt{font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.fl-leg .lt .no{color:var(--peacock);margin-right:6px}
-.fl-leg .lm{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
-.fl-leg .lm .late{color:var(--danger);font-weight:600}
-.fl-lay{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 0 23px;padding:9px 0 9px 22px;border-left:2px dashed var(--marigold);font-size:14px}
-.fl-lay b{font-variant-numeric:tabular-nums;color:var(--marigold-ink);font-size:15.5px}
-.fl-lay .warn{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:2px 8px;background:var(--marigold-soft);color:var(--marigold-ink)}
-.fl-lay .warn.tight{background:var(--rani-soft);color:var(--danger)}
-.field .fhint{font-size:12.5px;color:var(--muted)}
-.linkbtn{background:none;border:0;padding:0;color:var(--peacock);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:inherit}
-/* to-do / packing switch */
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px}
-.seg button{border:0;background:none;border-radius:9px;padding:8px 6px;font-weight:600;color:var(--muted);cursor:pointer;min-height:40px}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.pack-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-.pack-h{font-family:var(--f-display);font-size:20px}
-.rm{width:34px;height:34px;font-size:18px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -459,7 +417,6 @@ section.panel{display:grid;gap:18px;padding-top:18px;min-width:0}
 
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button class="tab" role="tab" aria-selected="true" data-tab="days"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Itinerary</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="flights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 13.5 3 11l1.5-1.5 8 .5 4-4.5c1-1 2.5-1.5 3-1s0 2-1 3L14 12l.5 8L13 21.5 10.5 14"/></svg><span>Flights</span></button>
     <button class="tab" role="tab" aria-selected="false" data-tab="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M3.5 6l1.5 1.5L8 4.5M3.5 12l1.5 1.5L8 10.5M3.5 18l1.5 1.5L8 16.5"/></svg><span>To-do</span></button>
     <button class="tab" role="tab" aria-selected="false" data-tab="money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M15.5 14.5h2.5"/></svg><span>Budget</span></button>
     <button class="tab" role="tab" aria-selected="false" data-tab="diary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2.5"/><path d="M8.5 6l1.5-2.5h4L15.5 6"/><circle cx="12" cy="13" r="3.5"/></svg><span>Diary</span></button>
@@ -467,10 +424,6 @@ section.panel{display:grid;gap:18px;padding-top:18px;min-width:0}
 
   <section class="panel" id="p-days">
     <div id="dayPlanner" style="display:grid;gap:18px;min-width:0"></div>
-  </section>
-
-  <section class="panel" id="p-flights" hidden>
-    <div id="flightView" style="display:grid;gap:18px;min-width:0"></div>
   </section>
 
   <section class="panel" id="p-book" hidden>
@@ -519,23 +472,12 @@ const SEED={"meta":{"end":"2026-12-18","people":"Daisy & Siobhan","rate":0.8397,
 const AREAS={prep:"Before you go",india:"India",thailand:"Thailand"};
 const KINDS={book:"To book",trip:"Day trip",arrange:"To arrange"};
 const MODES={flight:"Flight",train:"Train",bus:"Bus",ferry:"Ferry",car:"Taxi / car",other:"Other"};
-const CATS={stay:"Stays",transport:"Transport",food:"Food & drink",activities:"Activities",shopping:"Shopping",other:"Other"};
+const CATS={food:"Food & drink",tips:"Tips",gifts:"Gifts",personal:"Personal",stay:"Stays",transport:"Transport",activities:"Activities",shopping:"Shopping",other:"Other"};
 const MOODS=[["amazing","Amazing"],["happy","Happy"],["chill","Chilled"],["tired","Tired"],["rough","Rough day"]];
 const MOODN=Object.fromEntries(MOODS);
 const DEFAULTS=[["prep","arrange","Agree rough route and dates together"],["prep","book","Flights UK → India"],["prep","book","Flight India → Thailand"],["prep","book","Flight home from Thailand"],["prep","book","Travel insurance for both of you"],["prep","arrange","Apply for India e-Visa (passport needs 6+ months left)"],["prep","arrange","Check Thailand entry rules and do the arrival card before landing"],["prep","book","Travel clinic: vaccines and malaria advice, 6–8 weeks before"],["prep","arrange","Low-fee travel card and tell your banks"],["prep","arrange","eSIM or local SIM for both countries"],["prep","arrange","Share copies of passports, visas and insurance"],["india","book","First night's stay in India"],["india","book","Long-distance trains (popular routes sell out early)"],["india","arrange","Pick must-sees and the route between cities"],["india","book","Any internal flights"],["thailand","book","First night's stay in Thailand"],["thailand","arrange","Choose islands vs north, and the order"],["thailand","book","Ferries and transfers between islands"],["thailand","trip","Tours, cooking class or diving"]];
-const COLS=["tasks","days","notes","journeys","expenses","flights","packing"];
-const S={tasks:[],days:[],notes:[],journeys:[],expenses:[],flights:[],packing:[],meta:{}};
-const STATUS={scheduled:"Scheduled",ontime:"On time",delayed:"Delayed",boarding:"Boarding",departed:"Departed",landed:"Landed",cancelled:"Cancelled"};
-const PCATS={docs:"Documents & money",clothes:"Clothes",toiletries:"Toiletries",health:"Health",tech:"Tech",other:"Other bits"};
-const STARTER=[["docs","Passport (6+ months left)"],["docs","India e-Visa confirmation"],["docs","Travel insurance details"],["docs","Bank cards, plus a backup card"],["docs","Some cash to exchange"],["docs","Copies of passport and visa"],["docs","Flight and hotel confirmations"],
- ["clothes","Light T-shirts and tops"],["clothes","Loose trousers or a long skirt for temples"],["clothes","Scarf to cover shoulders"],["clothes","Shorts"],["clothes","Swimwear"],["clothes","Warm layer for north India evenings"],["clothes","Light jumper for air-con trains and buses"],["clothes","Sandals"],["clothes","Comfy walking shoes"],["clothes","Underwear and socks"],["clothes","Pyjamas"],
- ["toiletries","Toothbrush and toothpaste"],["toiletries","Sun cream"],["toiletries","Insect repellent"],["toiletries","Hand sanitiser"],["toiletries","Tissues and a little toilet roll"],["toiletries","Shampoo and shower gel"],
- ["health","Regular medicines"],["health","Malaria tablets, if prescribed"],["health","Rehydration sachets"],["health","Plasters and a small first-aid kit"],["health","Anti-diarrhoea tablets"],
- ["tech","Phone and charger"],["tech","Plug adapters for India and Thailand"],["tech","Power bank"],["tech","Headphones"],
- ["other","Refillable water bottle with filter"],["other","Day bag"],["other","Padlock for lockers"],["other","Earplugs and eye mask"],["other","Sunglasses"],["other","Quick-dry towel"]];
-let flWho="all",todoMode="tasks",packWho="0",seeding=false;
-const packAdd={title:"",cat:"clothes"};
-try{todoMode=localStorage.getItem("ind-th-todomode")==="packing"?"packing":"tasks";packWho=localStorage.getItem("ind-th-packwho")==="1"?"1":"0"}catch(e){}
+const COLS=["tasks","days","notes","journeys","expenses"];
+const S={tasks:[],days:[],notes:[],journeys:[],expenses:[],meta:{}};
 let db=null, readOnly=false, tab="days", filter="all", whoF="all", sel=null, planning=false, planMsg="", splitting=false, pendingDays=false, addArea=null;
 const addVals={title:"",kind:"book",assignee:"both"};
 const drafts={};
@@ -553,11 +495,16 @@ const PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 
 /* ---------- people & money ---------- */
 const travellers=()=>{const t=(S.meta&&S.meta.travellers)||[];return [0,1].map(i=>({name:(t[i]&&t[i].name)||(i?"Siobhan":"Daisy"),cur:(t[i]&&t[i].cur)||(i?"EUR":"GBP"),budget:t[i]&&t[i].budget!=null&&t[i].budget!==""?Number(t[i].budget):null}))};
+const CURS={GBP:{s:"£",d:2},EUR:{s:"€",d:2},INR:{s:"₹",d:0},THB:{s:"฿",d:0}};
+const FX_DEFAULT={EUR:1.19,INR:127.5,THB:44.1};
+const CUR_OPTS=Object.entries(CURS).map(([k,v])=>[k,v.s+" "+k]);
 const rate=()=>Number(S.meta&&S.meta.rate)||0.84;
-const sym=c=>c==="EUR"?"€":"£";
-const money=(v,c)=>(v<0?"−":"")+sym(c)+Math.abs(v).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});
-const toGBP=(a,c)=>c==="EUR"?a*rate():a;
-const fromGBP=(g,c)=>c==="EUR"?g/rate():g;
+const perGBP=c=>{if(c==="GBP"||!CURS[c])return 1;const f=S.meta&&S.meta.fx;if(f&&Number(f[c])>0)return Number(f[c]);return FX_DEFAULT[c]};
+const sym=c=>(CURS[c]||CURS.GBP).s;
+const money=(v,c)=>{const d=(CURS[c]||CURS.GBP).d;return (v<0?"−":"")+sym(c)+Math.abs(v).toLocaleString("en-GB",{minimumFractionDigits:d,maximumFractionDigits:d})};
+const toGBP=(a,c)=>a/perGBP(c);
+const fromGBP=(g,c)=>g*perGBP(c);
+const conv=(a,from,to)=>fromGBP(toGBP(a,from),to);
 const asg=t=>t.assignee==="0"||t.assignee==="1"?t.assignee:"both";
 function whoChip(a){const P=travellers();if(a==="0"||a==="1"){const p=P[Number(a)];return '<span class="who w'+a+'"><b>'+esc((p.name[0]||"?").toUpperCase())+'</b>'+esc(p.name)+'</span>'}return '<span class="who wb"><b>2</b>Both</span>'}
 
@@ -683,7 +630,7 @@ function render(){
   renderHero();
   const act=document.activeElement;
   if(act&&$("dayPlanner").contains(act)&&act.matches("textarea,input")){pendingDays=true}else renderDays();
-  keepFocus(renderTasks);renderFlights();renderMoney();renderNotes();
+  keepFocus(renderTasks);keepFocus(renderMoney);renderNotes();
 }
 function renderHero(){
   const m=S.meta||{},t=today(),mini=$("miniCount");
@@ -746,17 +693,20 @@ function schedule(){
   return out;
 }
 function jWhen(d,t){return [d?fmt(d,{weekday:"short",day:"numeric",month:"short"}):"",t||""].filter(Boolean).join(" · ")}
-function journeyCard(j,day){
-  /* one line for the route, one for times and booking; dates only when they aren't the day being viewed */
-  const same=j.depDate&&j.arrDate&&j.depDate===j.arrDate;
-  const d=x=>x?fmt(x,{weekday:"short",day:"numeric",month:"short"}):"";
-  const dep=[(day&&j.depDate===day)||(same&&day)?"":d(j.depDate),j.depTime||""].filter(Boolean).join(" ");
-  const arr=[(same||(day&&j.arrDate===day))?"":d(j.arrDate),j.arrTime||""].filter(Boolean).join(" ");
-  const when=dep||arr?(dep||"?")+(arr?" → "+arr:""):"Times not set";
+function normFlight(s){return String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"")}
+function liveUrl(j){const f=normFlight(j.flightNo);if(!f)return "";
+  return "https://www.google.com/search?q="+encodeURIComponent(f+" flight status"+(j.depDate?" "+fmt(j.depDate,{day:"numeric",month:"long"}):""))}
+const LIVE_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+function journeyCard(j){
+  const f=normFlight(j.flightNo),dep=jWhen(j.depDate,j.depTime);
+  const arr=j.arrDate&&j.arrDate===j.depDate?(j.arrTime||""):jWhen(j.arrDate,j.arrTime);
+  const when=dep||arr?(dep||"?")+(arr?' → '+arr:''):'Dates not set';
+  const route=j.from||j.to?esc(j.from||"?")+' → '+esc(j.to||"?"):esc(MODES[j.mode]||"Travel");
+  const live=j.mode==="flight"&&f?'<a class="jlive" data-act="live" href="'+esc(liveUrl(j))+'" target="_blank" rel="noopener" aria-label="Live status for '+esc(f)+'">'+LIVE_ICON+'Live</a>':'<span></span>';
   return '<div class="journey" data-act="editjourney" data-id="'+esc(j.id)+'" tabindex="0"><div class="jicon">'+(ICONS[j.mode]||ICONS.other)+'</div><div class="jbody">'+
-    '<div class="jt">'+esc(MODES[j.mode]||"Travel")+(j.from||j.to?' · '+esc(j.from||"?")+' → '+esc(j.to||"?"):'')+'</div>'+
-    '<div class="jl">'+esc(when)+' · <span class="dot'+(j.booked?' ok':'')+'"></span>'+(j.booked?'Booked':'Not booked')+(j.ref?' · Ref '+esc(j.ref):'')+'</div>'+
-    (j.note?'<div class="jn">'+esc(j.note)+'</div>':'')+'</div></div>';
+    '<div class="jt">'+(f?'<span class="fno">'+esc(f)+'</span> · ':'')+route+'</div>'+
+    '<div class="jl"><span class="dot'+(j.booked?' ok':'')+'" title="'+(j.booked?'Booked':'Not booked')+'"></span>'+esc(when)+(j.booked?'':' · not booked')+(j.ref?' · Ref '+esc(j.ref):'')+'</div>'+
+    (j.note?'<div class="jl">'+esc(j.note)+'</div>':'')+'</div>'+live+'</div>';
 }
 function renderDays(){
   pendingDays=false;
@@ -765,7 +715,7 @@ function renderDays(){
   if(!m.start||!m.end){
     const up=[...S.journeys].sort((a,b)=>(a.depDate||"").localeCompare(b.depDate||""));
     el.innerHTML='<div class="empty"><h3>Add your trip dates to see every day</h3><div>Once you set when you leave and come home, each day of the trip appears here, ready to fill in.</div>'+(readOnly?'':'<button class="btn" type="button" data-act="trip">Add trip dates</button>')+'</div>'+
-      (up.length?'<div class="group"><div class="group-h"><h2>Travel</h2>'+(readOnly?'':'<button class="btn ghost small" type="button" data-act="addjourney">Add travel</button>')+'</div>'+up.map(j=>journeyCard(j)).join("")+'</div>':'');
+      (up.length?'<div class="group"><div class="group-h"><h2>Travel</h2>'+(readOnly?'':'<button class="btn ghost small" type="button" data-act="addjourney">Add travel</button>')+'</div>'+up.map(journeyCard).join("")+'</div>':'');
     return}
   if(!sel||!sch.find(x=>x.date===sel)){const t=today();sel=(sch.find(x=>x.date===t)||sch[0]).date}
   const i=sch.findIndex(x=>x.date===sel),x=sch[i],dd=pd(x.date);
@@ -781,9 +731,7 @@ function renderDays(){
   html+='<div class="dayview"><div class="dv-head '+cc(x.country)+'"><div class="dv-top"><div><div class="eyebrow">Day '+(x.k+1)+' of '+sch.length+' · '+dd.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+'</div><h2>'+esc(x.place||"Where to?")+'</h2></div>'+
     '<div class="dv-nav"><button class="icon-btn" type="button" data-act="prev" aria-label="Previous day"'+(i<=0?" disabled":"")+'>‹</button><button class="icon-btn" type="button" data-act="next" aria-label="Next day"'+(i>=sch.length-1?" disabled":"")+'>›</button></div></div>'+
     (tags.length?'<div class="tags">'+tags.join("")+'</div>':'')+'</div>';
-  const fo=S.flights.filter(f=>f.depDate===x.date||f.arrDate===x.date||(isConn(f)&&(f.leg2.depDate===x.date||f.leg2.arrDate===x.date))).sort((a,b)=>flKey(a).localeCompare(flKey(b)));
-  const js=x.js.filter(j=>!S.flights.some(f=>f.jid===j.id));
-  if(js.length||fo.length||!readOnly)html+='<div class="sec"><div class="sec-h"><div class="eyebrow">Travel</div>'+(readOnly?'':'<button class="btn ghost small" type="button" data-act="addjourney">Add travel</button>')+'</div>'+(fo.length?fo.map(flightMini).join(""):'')+(js.length?js.map(j=>journeyCard(j,x.date)).join(""):'')+(!js.length&&!fo.length?'<div class="hint">No travel today. Add a flight, train, bus or ferry if you\'re moving on.</div>':'')+'</div>';
+  if(x.js.length||!readOnly)html+='<div class="sec"><div class="sec-h"><div class="eyebrow">Travel</div>'+(readOnly?'':'<button class="btn ghost small" type="button" data-act="addjourney">Add travel</button>')+'</div>'+(x.js.length?x.js.map(journeyCard).join(""):'<div class="hint">No travel today. Add a flight, train, bus or ferry if you\'re moving on.</div>')+'</div>';
   if(!readOnly)html+='<div class="sec quick"><label class="eyebrow" for="quick">What are you doing today? Separate things with commas</label><textarea id="quick" placeholder="e.g. Amber Fort first thing, lunch at a rooftop café, bazaar shopping, then dinner and a sunset walk">'+esc(draft)+'</textarea><div class="quick-row"><button class="btn small" type="button" data-act="split"'+(splitting?" disabled":"")+'>'+(splitting?"Splitting…":"Split into morning, afternoon &amp; evening")+'</button></div></div>';
   html+='<div class="slots">'+slot("morning","Morning",x.doc.morning)+slot("afternoon","Afternoon",x.doc.afternoon)+slot("evening","Evening",x.doc.evening)+(x.doc.notes?slot("notes","Notes",x.doc.notes):"")+'</div>';
   if(!x.home)html+='<div class="stay-row"><div><span>Sleeping:</span>'+(x.doc.stay?'<strong>'+esc(x.doc.stay)+'</strong>':'<span class="hint">no place added</span>')+(x.doc.stayBooked?'<span class="tag ok">Booked</span>':'<span class="tag no">Not booked</span>')+'</div>'+(readOnly?'':'<div style="display:flex;gap:6px"><button class="btn ghost small" type="button" data-act="staytoggle">'+(x.doc.stayBooked?"Mark not booked":"Mark booked")+'</button><button class="btn ghost small" type="button" data-act="editday" data-id="stay">Edit</button></div>')+'</div>';
@@ -808,15 +756,16 @@ function editDay(focusKey){const x=schedule().find(d=>d.date===sel);if(!x)return
     fields:[{k:"morning",l:"Morning",t:"textarea"},{k:"afternoon",l:"Afternoon",t:"textarea"},{k:"evening",l:"Evening",t:"textarea"},{k:"stay",l:"Where you're sleeping",p:"Hotel or hostel name"},{k:"stayBooked",l:"Accommodation is booked",t:"check"},{k:"place",l:"Where you are (leave blank to fill in automatically)",p:x.place||"e.g. Jaipur"},{k:"notes",l:"Notes",t:"textarea",p:"Booking refs, opening times, reminders"}],
     onSave:v=>put("days",{...x.doc,...v,id:"d"+x.date,auto:false})})}
 function editJourney(id){
-  const x=id?S.journeys.find(j=>j.id===id):{id:uid(),mode:"flight",from:"",to:"",toCountry:"",depDate:sel||"",depTime:"",arrDate:sel||"",arrTime:"",booked:false,ref:"",note:""};
+  const x=id?S.journeys.find(j=>j.id===id):{id:uid(),mode:"flight",flightNo:"",from:"",to:"",toCountry:"",depDate:sel||"",depTime:"",arrDate:sel||"",arrTime:"",booked:false,ref:"",note:""};
   if(!x)return;
-  openSheet({title:id?"Edit travel":"Add travel",values:x,fields:[
-    [{k:"mode",l:"How",t:"select",o:Object.entries(MODES)},{k:"toCountry",l:"Arriving in",t:"select",o:[["","Same country"],["india","India"],["thailand","Thailand"]]}],
+  openSheet({title:id?"Edit travel":"Add travel",values:{flightNo:"",...x},fields:[
+    [{k:"mode",l:"How",t:"select",o:Object.entries(MODES)},{k:"flightNo",l:"Flight number",p:"e.g. BA143"}],
     [{k:"from",l:"From",p:"e.g. Delhi"},{k:"to",l:"To",p:"e.g. Bangkok"}],
-    [{k:"depDate",l:"Leaves on",t:"date"},{k:"depTime",l:"Leaves at",p:"e.g. 21:40 or Evening"}],
-    [{k:"arrDate",l:"Arrives on",t:"date"},{k:"arrTime",l:"Arrives at",p:"e.g. 06:15 or Morning"}],
-    {k:"ref",l:"Booking reference",p:"Optional"},{k:"booked",l:"Booked",t:"check"},{k:"note",l:"Notes",t:"textarea",p:"Terminal, seat numbers, baggage"}],
-    onSave:v=>{if(v.arrDate&&v.depDate&&v.arrDate<v.depDate)v.arrDate=v.depDate;put("journeys",{...x,...v})},onDelete:id?()=>remove("journeys",id):null})
+    [{k:"depDate",l:"Leaves on",t:"date"},{k:"depTime",l:"Leaves at",p:"e.g. 21:40"}],
+    [{k:"arrDate",l:"Arrives on",t:"date"},{k:"arrTime",l:"Arrives at",p:"e.g. 06:15"}],
+    [{k:"toCountry",l:"Arriving in",t:"select",o:[["","Same country"],["india","India"],["thailand","Thailand"]]},{k:"ref",l:"Booking ref",p:"Optional"}],
+    {k:"booked",l:"Booked",t:"check"},{k:"note",l:"Notes",t:"textarea",p:"Seats, baggage. Gate & delays: tap Live on the card"}],
+    onSave:v=>{v.flightNo=normFlight(v.flightNo);if(v.arrDate&&v.depDate&&v.arrDate<v.depDate)v.arrDate=v.depDate;put("journeys",{...x,...v})},onDelete:id?()=>remove("journeys",id):null})
 }
 function openRouteSheet(){
   if(readOnly)return;
@@ -861,9 +810,7 @@ async function splitDay(){
 /* ---------- to-do ---------- */
 const tick='<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="var(--on-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const kindOf=k=>k==="plan"?"arrange":(KINDS[k]?k:"book");
-function segHtml(){return '<div class="seg" role="group" aria-label="Show">'+[["tasks","To-dos"],["packing","Packing lists"]].map(([v,l])=>'<button type="button" data-act="todomode" data-id="'+v+'" aria-pressed="'+(todoMode===v)+'">'+l+'</button>').join("")+'</div>'}
 function renderTasks(){
-  if(todoMode==="packing"){$("todoView").innerHTML=segHtml()+packHtml();return}
   const t=today(),P=travellers(),A=S.tasks,done=A.filter(x=>x.done).length;
   const left=a=>A.filter(x=>!x.done&&asg(x)===a).length;
   let html='<div class="gauge"><div class="g-top"><div><div class="g-num">'+done+'<span> / '+A.length+'</span></div><div class="eyebrow">to-dos done</div></div>'+
@@ -895,319 +842,7 @@ function renderTasks(){
         '<div class="cost">'+(Number(x.cost)?money(Number(x.cost),x.costCur||"GBP"):"")+'</div></li>'}).join("")+'</ul>';
     html+='</div>';
   }
-  $("todoView").innerHTML=segHtml()+html;
-}
-
-/* ---------- packing ---------- */
-function packHtml(){
-  const P=travellers(),w=packWho,o=w==="1"?"0":"1",mine=S.packing.filter(x=>String(x.who)===w),other=S.packing.filter(x=>String(x.who)===o);
-  const name=P[Number(w)].name,done=mine.filter(x=>x.done).length;
-  let h='<div class="chips" role="group" aria-label="Whose packing list">'+[0,1].map(i=>{const n=S.packing.filter(x=>String(x.who)===String(i));return '<button type="button" class="chip" data-act="packwho" data-id="'+i+'" aria-pressed="'+(w===String(i))+'">'+esc(P[i].name)+(n.length?' · '+n.filter(x=>x.done).length+'/'+n.length:'')+'</button>'}).join("")+'</div>';
-  if(!mine.length){
-    h+='<div class="empty"><h3>'+esc(name)+'\'s list is empty</h3><div>Start from a list made for India and Thailand in December, then add and remove things until it suits '+esc(name)+'.</div>'+
-      (readOnly?'':'<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn" type="button" data-act="packstart"'+(seeding?" disabled":"")+'>'+(seeding?"Adding…":"Use the suggested list")+'</button>'+(other.length?'<button class="btn ghost" type="button" data-act="packcopy"'+(seeding?" disabled":"")+'>Copy '+esc(P[Number(o)].name)+'\'s list</button>':'')+'</div><div class="hint">Or add your own items below.</div>')+'</div>';
-  }else{
-    h+='<div class="gauge"><div class="g-top"><div><div class="g-num">'+done+'<span> / '+mine.length+'</span></div><div class="eyebrow">'+esc(name)+' has packed</div></div></div>'+
-      '<div class="bar" role="progressbar" aria-label="Packed" aria-valuemin="0" aria-valuemax="'+mine.length+'" aria-valuenow="'+done+'"><i style="width:'+Math.round(done/mine.length*100)+'%"></i></div></div>';
-  }
-  if(!readOnly)h+='<form class="inline-add pack-add"><input id="pack-title" value="'+esc(packAdd.title)+'" placeholder="Add to '+esc(name)+'\'s list…" aria-label="New packing item" autocomplete="off" enterkeyhint="done">'+
-    '<div class="pack-row"><select id="pack-cat" aria-label="Category">'+Object.entries(PCATS).map(([v,l])=>'<option value="'+v+'"'+(packAdd.cat===v?" selected":"")+'>'+l+'</option>').join("")+'</select><button class="btn" type="submit">Add</button></div></form>';
-  for(const c of Object.keys(PCATS)){
-    const items=mine.filter(x=>(PCATS[x.cat]?x.cat:"other")===c).sort((a,b)=>(a.done-b.done)||((a.order||0)-(b.order||0)));
-    if(!items.length)continue;
-    h+='<div class="group"><div class="group-h"><h2 class="pack-h">'+PCATS[c]+'</h2><span class="eyebrow num">'+items.filter(x=>x.done).length+' / '+items.length+'</span></div><ul class="list">'+items.map(x=>
-      '<li class="row'+(x.done?" done":"")+'"><button class="check" data-act="packtoggle" data-id="'+esc(x.id)+'" aria-label="'+(x.done?"Mark not packed":"Mark packed")+'" '+(readOnly?"disabled":"")+'>'+tick+'</button>'+
-      '<div class="r-body" data-act="packedit" data-id="'+esc(x.id)+'"><div class="r-title">'+esc(x.title)+'</div>'+(x.note?'<div class="r-note">'+esc(x.note)+'</div>':'')+'</div>'+
-      (readOnly?'<span></span>':'<button class="icon-btn rm" type="button" data-act="packdel" data-id="'+esc(x.id)+'" aria-label="Remove '+esc(x.title)+'">×</button>')+'</li>').join("")+'</ul></div>';
-  }
-  return h;
-}
-async function packSeed(list){
-  if(readOnly||seeding)return;const w=packWho;seeding=true;renderTasks();
-  let o=Math.max(0,...S.packing.map(x=>x.order||0));
-  for(const [cat,title] of list){await put("packing",{id:uid(),who:w,cat,title,note:"",done:false,order:++o})}
-  seeding=false;renderTasks();
-}
-function editPack(id){const x=S.packing.find(p=>p.id===id);if(!x)return;const P=travellers();
-  openSheet({title:"Edit item",values:{...x,who:String(x.who)},fields:[{k:"title",l:"Item"},[{k:"cat",l:"Category",t:"select",o:Object.entries(PCATS)},{k:"who",l:"Whose list",t:"select",o:[["0",P[0].name],["1",P[1].name]]}],{k:"note",l:"Notes",t:"textarea",p:"e.g. how many, which bag it goes in"},{k:"done",l:"Packed",t:"check"}],
-    onSave:v=>{if(!v.title)return;put("packing",{...x,...v})},onDelete:()=>remove("packing",id)})}
-
-/* ---------- flights ---------- */
-const flKey=f=>(f.depDate||"9999-99-99")+"T"+(f.depTime||"99:99");
-const flWhoOf=f=>f.who==="0"||f.who==="1"?f.who:"both";
-const flNum=f=>String(f.number||"").replace(/\s+/g,"").toUpperCase();
-/* connecting flights: the second leg lives in f.leg2; the card treats both legs as one journey */
-const isConn=f=>!!(f&&f.connecting&&f.leg2&&flNum(f.leg2));
-const lastLeg=f=>isConn(f)?f.leg2:f;
-const addDays=(iso,n)=>{const d=new Date(iso+"T12:00:00Z");if(isNaN(d))return iso;d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
-function legGap(a,b){/* minutes on the ground at the connecting airport; both times are local there */
-  const dt=(b&&b.status==="delayed"&&b.newDep)||(b&&b.depTime);
-  if(!a||!b||!a.arrDate||!a.arrTime||!b.depDate||!dt)return NaN;
-  return (Date.parse(b.depDate+"T"+dt+":00Z")-Date.parse(a.arrDate+"T"+a.arrTime+":00Z"))/6e4}
-function fmtGap(m){if(isNaN(m))return "";const a=Math.abs(Math.round(m)),h=Math.floor(a/60),mm=a%60;return (m<0?"−":"")+(h?h+"h ":"")+(mm||!h?mm+"m":"").trim()}
-function flCurLeg(f){/* the leg whose status matters right now */
-  if(!isConn(f))return f;
-  const done=f.status==="landed"||(f.arrDate&&f.arrDate<today())||(f.leg2.status&&f.leg2.status!=="scheduled"&&f.leg2.status!=="ontime");
-  return done?f.leg2:f}
-function flGone(f){const L=lastLeg(f),end=L.arrDate||L.depDate||f.arrDate||f.depDate;return L.status==="landed"||(!!end&&end<today())}
-function flUntil(f){
-  if(f.status==="cancelled")return "Cancelled";
-  if(!f.depDate)return "Date not set";
-  const d=dayDiff(today(),f.depDate);
-  if(d>1)return "In "+d+" days";if(d===1)return "Tomorrow";
-  if(d===0)return f.status==="departed"?"In the air":f.status==="landed"?"Landed":"Today";
-  return flGone(f)?"Flown":"In the air";
-}
-function flWhoLabel(f){const P=travellers(),w=flWhoOf(f);return w==="both"?"Both of you":P[Number(w)].name}
-function flTimeHTML(L){
-  const st=STATUS[L.status]?L.status:"scheduled",late=st==="delayed"&&L.newDep&&L.newDep!==L.depTime;
-  return L.depTime?(late?'<s>'+esc(L.depTime)+'</s><span class="late">'+esc(L.newDep)+'</span>':esc(L.depTime)):(late?'<span class="late">'+esc(L.newDep)+'</span>':'--:--');
-}
-function flLegRow(L,n){
-  const st=STATUS[L.status]?L.status:"scheduled",late=st==="delayed"&&L.newDep&&L.newDep!==L.depTime;
-  const dd=L.depDate?fmt(L.depDate,{weekday:"short",day:"numeric",month:"short"}):"";
-  const extra=[L.terminal?"Terminal "+L.terminal:"",L.gate?"Gate "+L.gate:"",L.seat?"Seat "+L.seat:"",L.airline||""].filter(Boolean).join(" · ");
-  return '<div class="fl-leg"><span class="n">'+n+'</span><div style="display:grid;min-width:0">'+
-    '<span class="lt"><span class="no">'+esc(flNum(L))+'</span>'+esc(L.from||"?")+' '+esc(late?L.newDep:(L.depTime||"--:--"))+' → '+esc(L.to||"?")+' '+esc(L.arrTime||"--:--")+(L.arrDate&&L.depDate&&L.arrDate>L.depDate?' <small>+'+dayDiff(L.depDate,L.arrDate)+'</small>':'')+'</span>'+
-    '<span class="lm">'+esc(dd)+(late?' · <span class="late">Delayed, was '+esc(L.depTime)+'</span>':(st!=="scheduled"?' · '+STATUS[st]:''))+(extra?' · '+esc(extra):'')+'</span></div></div>';
-}
-function flLayover(f){
-  const c=f.leg2,g=legGap(f,c),at=f.to||c.from||"";
-  const city=f.toCity||c.fromCity||"";
-  let warn="";
-  if(f.to&&c.from&&f.to!==c.from)warn='<span class="warn tight">Change airport: '+esc(f.to)+' → '+esc(c.from)+'</span>';
-  else if(!isNaN(g)&&g<0)warn='<span class="warn tight">Check the dates</span>';
-  else if(!isNaN(g)&&g<75)warn='<span class="warn tight">Tight connection</span>';
-  else if(!isNaN(g)&&g>=8*60)warn='<span class="warn">Long layover</span>';
-  return '<div class="fl-lay">'+(isNaN(g)?'<span>Change planes'+(at?' in '+esc(city?city+" ("+at+")":at):'')+' · layover time once both times are in</span>':'<span>Layover'+(at?' in '+esc(city?city+" ("+at+")":at):'')+'</span><b>'+esc(fmtGap(g))+'</b>')+warn+'</div>';
-}
-function flightCard(f){
-  const conn=isConn(f),c=conn?f.leg2:null,L=lastLeg(f),cur=flCurLeg(f);
-  const st=STATUS[cur.status]?cur.status:"scheduled",num=flNum(f);
-  const title=conn?num+" + "+flNum(c):(num||"Flight");
-  const air=conn?([...new Set([f.airline,c.airline].filter(Boolean))].join(" / ")):f.airline;
-  const cell=(lab,v,cls)=>'<div class="'+(cls||"")+'"><span class="eyebrow">'+lab+'</span>'+(v?'<b>'+esc(v)+'</b>':'<b class="unk">TBC</b>')+'</div>';
-  const upd=f.updated?new Date(f.updated):null;
-  const links=[num,conn?flNum(c):""].filter(Boolean);
-  const needTimes=!flKeyOn()||f.lookup==="notfound"||(conn&&c.lookup==="notfound");
-  return '<article class="flight'+(flGone(f)?" gone":"")+(st==="cancelled"?" is-cancelled":"")+'">'+
-    '<div class="fl-top"><div class="fl-id"><span class="fl-no">'+esc(title)+'</span>'+(air?'<span class="fl-air">'+esc(air)+'</span>':'')+'</div><div class="fl-tr">'+whoChip(flWhoOf(f))+'<span class="st '+st+'">'+STATUS[st]+(conn&&cur===c&&st!=="scheduled"?' · 2nd flight':'')+'</span></div></div>'+
-    '<div class="fl-route"><div class="fl-end"><span class="fl-code">'+esc(f.from||"?")+'</span><span class="fl-time">'+flTimeHTML(f)+'</span><span class="fl-date">'+esc(f.depDate?fmt(f.depDate,{weekday:"short",day:"numeric",month:"short"}):"No date")+'</span></div>'+
-    '<div class="fl-path">'+ICONS.flight+'<span>'+esc(conn?"via "+(f.to||c.from||"?"):flUntil(f))+'</span></div>'+
-    '<div class="fl-end r"><span class="fl-code">'+esc(L.to||"?")+'</span><span class="fl-time">'+(L.arrTime?esc(L.arrTime):'--:--')+'</span><span class="fl-date">'+esc(L.arrDate?fmt(L.arrDate,{weekday:"short",day:"numeric",month:"short"}):"")+'</span></div></div>'+
-    (conn?'<div class="fl-legs">'+flLegRow(f,1)+flLayover(f)+flLegRow(c,2)+'</div>':'<div class="fl-grid">'+cell("Terminal",f.terminal)+cell("Gate",f.gate,"fl-gatecell")+cell("Seat",f.seat)+'</div>')+
-    (f.note||f.ref?'<div class="fl-note" style="padding-top:10px">'+(f.ref?'Booking ref <strong>'+esc(f.ref)+'</strong>'+(f.note?' · ':''):'')+esc(f.note||"")+'</div>':'')+
-    (links.length?'<div class="fl-links">'+links.map(n=>'<a href="https://www.flightaware.com/live/flight/'+encodeURIComponent(n)+'" target="_blank" rel="noopener">'+(links.length>1?esc(n)+' live ↗':'Live status on FlightAware ↗')+'</a>').join("")+(links.length===1?'<a href="https://www.google.com/search?q='+encodeURIComponent(num+" flight status")+'" target="_blank" rel="noopener">Search Google ↗</a>':'')+'</div>':'')+
-    '<div class="fl-foot"><div class="fl-when"><strong>'+esc(flUntil(f))+'</strong><span>'+esc(flStateText(f,upd))+'</span></div>'+
-    (readOnly?'':'<div class="fl-acts"><button class="btn small" type="button" data-act="'+(flKeyOn()?"flrefresh":"flstatus")+'" data-id="'+esc(f.id)+'"'+(flBusy[f.id]?" disabled":"")+'>'+(flBusy[f.id]?"Checking…":"Update status")+'</button><button class="btn ghost small" type="button" data-act="editflight" data-id="'+esc(f.id)+'">Edit</button>'+(needTimes?'<button class="btn ghost small" type="button" data-act="fldetails" data-id="'+esc(f.id)+'">Add times</button>':'')+'</div>')+'</div></article>';
-}
-function flightMini(f){
-  const cur=flCurLeg(f),st=STATUS[cur.status]?cur.status:"scheduled",late=st==="delayed"&&cur.newDep,conn=isConn(f),L=lastLeg(f);
-  const g=conn?legGap(f,f.leg2):NaN;
-  const m=[flWhoLabel(f),(f.depTime?"leaves "+(late&&cur===f?f.newDep:f.depTime):""),f.gate?"Gate "+f.gate:"",conn&&!isNaN(g)?fmtGap(g)+" layover":""].filter(Boolean).join(" · ");
-  const t=(conn?flNum(f)+" + "+flNum(f.leg2):(flNum(f)||"Flight"))+" · "+(f.from||"?")+" → "+(L.to||"?")+(conn?" via "+(f.to||f.leg2.from||"?"):"");
-  return '<div class="fl-mini" data-act="'+(readOnly?"gotoflights":"editflight")+'" data-id="'+esc(f.id)+'" tabindex="0">'+ICONS.flight+'<div style="display:grid;min-width:0"><span class="t">'+esc(t)+'</span><span class="m">'+esc(m)+'</span></div><span class="st '+st+'">'+STATUS[st]+'</span></div>';
-}
-function renderFlights(){
-  const el=$("flightView");if(!el)return;const P=travellers();
-  let F=[...S.flights].sort((a,b)=>flKey(a).localeCompare(flKey(b)));
-  if(flWho!=="all")F=F.filter(f=>flWhoOf(f)===flWho||flWhoOf(f)==="both");
-  const up=F.filter(f=>!flGone(f)),past=F.filter(flGone).reverse();
-  const jf=S.journeys.filter(j=>j.mode==="flight"&&!S.flights.some(f=>f.jid===j.id));
-  let h='<div class="group-h"><div><h2>Our flights</h2><div class="hint">'+(flKeyOn()?'Add the passenger, flight number, date and seat. Times, terminal, gate and delays fill in by themselves.':'Add the passenger, flight number, date and seat.')+'</div></div>'+(readOnly?'':'<button class="btn" type="button" data-act="addflight">Add a flight</button>')+'</div>';
-  if(!readOnly&&!flKeyOn())h+='<div class="notice fl-keynote"><strong>Turn on automatic flight details</strong><span>Get a free AeroDataBox key from RapidAPI (no card needed on the free plan), then paste it here once. Both of you will then get times, gates and delays filled in.</span><span class="fl-acts"><a class="btn ghost small" href="https://rapidapi.com/aedbx-aedbx/api/aerodatabox/pricing" target="_blank" rel="noopener">Get a free key ↗</a><button class="btn small" type="button" data-act="flkey">Paste key</button></span></div>';
-  else if(!readOnly)h+='<div class="hint">Flight details on · <button class="linkbtn" type="button" data-act="flkey">change key</button></div>';
-  if(S.flights.length)h+='<div class="chips" role="group" aria-label="Whose flights">'+[["all","Everyone"],["0",P[0].name],["1",P[1].name]].map(([v,l])=>'<button type="button" class="chip" data-act="flwho" data-id="'+v+'" aria-pressed="'+(flWho===v)+'">'+esc(l)+'</button>').join("")+'</div>';
-  if(!readOnly&&jf.length)h+='<div class="notice" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span>'+jf.length+' flight'+(jf.length>1?"s":"")+' already in your itinerary travel. Bring '+(jf.length>1?"them":"it")+' in here to add flight numbers and gates.</span><button class="btn ghost small" type="button" data-act="flimport">Bring in</button></div>';
-  if(!S.flights.length)h+='<div class="empty"><h3>No flights yet</h3><div>Just the passenger, flight number, date and seat. Shared flights only need adding once.</div>'+(readOnly?'':'<button class="btn" type="button" data-act="addflight">Add your first flight</button>')+'</div>';
-  else if(!F.length)h+='<div class="notice">No flights for '+esc(P[Number(flWho)].name)+' yet.</div>';
-  if(up.length)h+='<div class="group"><div class="group-h"><h2 class="pack-h">Coming up</h2><span class="eyebrow num">'+up.length+'</span></div>'+up.map(flightCard).join("")+'</div>';
-  if(past.length)h+='<div class="group"><div class="group-h"><h2 class="pack-h">Flown</h2><span class="eyebrow num">'+past.length+'</span></div>'+past.map(flightCard).join("")+'</div>';
-  el.innerHTML=h;
-  autoRefresh();
-}
-/* automatic flight details (AeroDataBox via RapidAPI; key kept in the private trip/meta doc) */
-var flBusy={},flTried={};
-const FL_HOST="aerodatabox.p.rapidapi.com";
-const ADB_ST={expected:"scheduled",unknown:"scheduled",checkin:"ontime",boarding:"boarding",gateclosed:"boarding",departed:"departed",enroute:"departed",approaching:"departed",delayed:"delayed",arrived:"landed",canceled:"cancelled",cancelled:"cancelled",canceleduncertain:"cancelled",diverted:"delayed"};
-function flKeyOn(){return !!((S.meta||{}).flightKey)}
-function flStateText(f,upd){
-  if(flBusy[f.id])return "Checking for the latest details…";
-  const c=isConn(f)?f.leg2:null;
-  if(f.lookup==="notfound"&&c&&c.lookup==="notfound")return "Details for both flights aren't published yet. We'll keep checking.";
-  if(f.lookup==="notfound")return (c?"First flight's":"Flight")+" details aren't published yet. We'll keep checking.";
-  if(c&&c.lookup==="notfound")return "Connecting flight's details aren't published yet. We'll keep checking.";
-  if(f.lookup==="sched"||(c&&c.lookup==="sched"))return "Times from the usual timetable. Gates and delays appear nearer the day.";
-  if(upd)return "Updated "+upd.toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
-  return flKeyOn()?"Waiting for details":"Status not checked yet";
-}
-function adbTime(o,kind){if(!o)return "";
-  const t=o[kind+"Time"];
-  if(t&&typeof t==="object")return t.local||"";
-  return o[kind+"TimeLocal"]||"";}
-function adbUtc(o,kind){if(!o)return 0;
-  const t=o[kind+"Time"],v=t&&typeof t==="object"?t.utc:o[kind+"TimeUtc"];
-  if(!v)return 0;const d=Date.parse(String(v).replace(" ","T").replace(/Z?$/,"Z"));return isNaN(d)?0:d}
-const adbDate=s=>String(s||"").slice(0,10),adbClock=s=>String(s||"").slice(11,16);
-function flPatch(f,patch){const cur=S.flights.find(x=>x.id===f.id)||f;return put("flights",{...cur,...patch})}
-async function adbGet(path,key){
-  const r=await fetch("https://"+FL_HOST+path,{headers:{"X-RapidAPI-Key":key,"X-RapidAPI-Host":FL_HOST}});
-  if(r.status===204||r.status===404||r.status===400)return [];
-  if(r.status===401||r.status===403)throw {code:"key"};
-  if(r.status===429)throw {code:"quota"};
-  if(!r.ok)throw new Error("HTTP "+r.status);
-  const t=await r.text();if(!t.trim())return [];
-  const b=JSON.parse(t);return Array.isArray(b)?b:[b];
-}
-/* turn one AeroDataBox flight into our fields. sched=true: it's a different day's instance of the
-   same flight, used only for the usual times, so its dates are moved onto the date we asked for */
-function adbLeg(x,date,sched){
-  const d=x.departure||{},a=x.arrival||{},da=d.airport||{},aa=a.airport||{};
-  const dS=adbTime(d,"scheduled"),aS=adbTime(a,"scheduled"),dR=adbTime(d,"revised");
-  let depDate=adbDate(dS)||date,arrDate=adbDate(aS);
-  let status="scheduled",newDep="";
-  if(sched){const off=dS&&aS?dayDiff(adbDate(dS),adbDate(aS)):0;depDate=date;arrDate=aS?addDays(date,off||0):""}
-  else{
-    status=ADB_ST[String(x.status||"").toLowerCase()]||"scheduled";
-    const late=adbUtc(d,"revised")-adbUtc(d,"scheduled");
-    if(dR&&adbUtc(d,"scheduled")&&late>=15*60e3&&(status==="scheduled"||status==="ontime"||status==="boarding"||status==="delayed")){status="delayed";newDep=adbClock(dR)}
-    else if(status==="delayed"&&dR)newDep=adbClock(dR);
-    if(status==="scheduled"&&dR&&late<15*60e3&&dayDiff(today(),depDate)<=1)status="ontime";
-  }
-  const o={lookup:sched?"sched":"ok",status,newDep,airline:(x.airline&&x.airline.name)||"",
-    from:da.iata||da.icao||"",to:aa.iata||aa.icao||"",
-    fromCity:da.municipalityName||da.shortName||da.name||"",toCity:aa.municipalityName||aa.shortName||aa.name||"",
-    depDate,depTime:adbClock(dS),arrDate,arrTime:adbClock(aS),
-    terminal:d.terminal||"",gate:sched?"":(d.gate||""),checkIn:sched?"":(d.checkInDesk||""),
-    arrTerminal:a.terminal||"",belt:sched?"":(a.baggageBelt||"")};
-  Object.keys(o).forEach(k=>{if(o[k]===""&&k!=="newDep"&&k!=="gate")delete o[k]});/* keep what we already had */
-  return o;
-}
-const flQ="?withAircraftImage=false&withLocation=false";
-async function adbOnDate(num,date,key){
-  const list=await adbGet("/flights/number/"+encodeURIComponent(num)+"/"+date+flQ+"&dateLocalRole=Departure",key);
-  const x=list.find(a=>adbDate(adbTime(a.departure,"scheduled"))===date)||list[0];
-  return x&&x.departure&&adbTime(x.departure,"scheduled")?x:null;
-}
-/* find one flight's details: the exact date first, then (for a connection whose date we guessed) the
-   next day, and finally the nearest flight with that number for its usual times */
-async function fetchLeg(num,date,key,tryNext){
-  let x=await adbOnDate(num,date,key);
-  if(x)return adbLeg(x,date,false);
-  if(tryNext){const n=addDays(date,1);x=await adbOnDate(num,n,key);if(x)return adbLeg(x,n,false)}
-  const list=await adbGet("/flights/number/"+encodeURIComponent(num)+flQ,key);
-  x=list.find(a=>a.departure&&adbTime(a.departure,"scheduled"));
-  return x?adbLeg(x,date,true):null;
-}
-async function lookupFlight(f,quiet){
-  const key=((S.meta||{}).flightKey||"").trim(),num=flNum(f);
-  if(readOnly||!key||!num||flBusy[f.id])return;
-  if(!f.depDate){if(!quiet)showNotice("Add the flight date so the right flight can be found.");return}
-  flBusy[f.id]=true;flTried[f.id]=Date.now();renderFlights();
-  try{
-    const now=Date.now(),patch={checked:now};
-    const l1=await fetchLeg(num,f.depDate,key,false);
-    if(l1){Object.assign(patch,l1,{updated:now})}else patch.lookup="notfound";
-    if(isConn(f)){
-      const c=f.leg2,n2=flNum(c),guess=!c.date;
-      const first={...f,...patch};
-      const base=c.date||first.arrDate||f.depDate;
-      let l2=await fetchLeg(n2,base,key,guess);
-      /* a daily flight found on the landing date can leave before we land: then it's the next day's */
-      if(l2&&guess&&legGap(first,l2)<0){const nx=addDays(l2.depDate||base,1);const y=await adbOnDate(n2,nx,key);l2=y?adbLeg(y,nx,false):{...l2,depDate:nx,arrDate:l2.arrDate?addDays(l2.arrDate,1):""}}
-      patch.leg2={...c,...(l2||{lookup:"notfound"}),checked:now,...(l2?{updated:now}:{})};
-    }
-    await flPatch(f,patch);
-  }catch(e){
-    if(quiet)return;
-    if(e&&e.code==="key")showNotice("The flight details key isn't working. On the Flights tab, tap change key and paste it again.");
-    else if(e&&e.code==="quota")showNotice("This month's free flight lookups are used up. The live status links on each flight still work.");
-    else showNotice("Couldn't reach the flight details service. Check your connection and try again.");
-  }
-  finally{delete flBusy[f.id];renderFlights()}
-}
-function autoRefresh(){
-  if(readOnly||!user||!flKeyOn())return;
-  const now=Date.now(),t=today();
-  S.flights.forEach(f=>{
-    const L=lastLeg(f);
-    if(!flNum(f)||!f.depDate||flBusy[f.id]||L.status==="landed"||f.status==="cancelled")return;
-    if(flTried[f.id]&&now-flTried[f.id]<20*60e3)return;
-    const d=dayDiff(t,f.depDate),age=now-(f.checked||f.updated||0);
-    if(dayDiff(t,L.arrDate||L.depDate||f.depDate)<-1)return;
-    const c=isConn(f)?f.leg2:null;
-    if((!f.lookup||(c&&!c.lookup))&&d>=-1)return void lookupFlight(f,true);
-    const missing=f.lookup==="notfound"||f.lookup==="sched"||(c&&(c.lookup==="notfound"||c.lookup==="sched"));
-    if(missing&&age>(d<=3?3:24)*3600e3)return void lookupFlight(f,true);
-    if(d<=1&&age>20*60e3)return void lookupFlight(f,true);
-    if(d<=7&&age>24*3600e3)return void lookupFlight(f,true);
-  });
-}
-function editFlight(id){
-  const P=travellers();
-  const x=id?S.flights.find(f=>f.id===id):{id:uid(),who:"both",airline:"",number:"",from:"",to:"",depDate:"",depTime:"",arrDate:"",arrTime:"",terminal:"",gate:"",seat:"",status:"scheduled",newDep:"",ref:"",note:"",lookup:"",connecting:false,leg2:null};
-  if(!x)return;
-  const c=x.leg2||{};
-  openSheet({title:id?"Edit flight":"Add a flight",values:{...x,who:flWhoOf(x),connecting:isConn(x),c_number:c.number||"",c_date:c.date||"",c_seat:c.seat||""},fields:[
-    {k:"who",l:"Passenger",t:"select",o:[["both","Both of us"],["0",P[0].name],["1",P[1].name]]},
-    [{k:"number",l:"Flight number",p:"e.g. BA9"},{k:"depDate",l:"Flight date",t:"date"}],
-    {k:"seat",l:"Seat",p:"e.g. 34A, or 34A & 34B"},
-    {k:"connecting",l:"Part of a connecting flight",t:"check"},
-    [{k:"c_number",l:"Connecting flight number",p:"e.g. TG316",showIf:"connecting"},{k:"c_date",l:"Connecting flight date",t:"date",showIf:"connecting",h:"Leave blank and we'll work it out"}],
-    {k:"c_seat",l:"Seat on the connecting flight",p:"e.g. 12C",showIf:"connecting"}],
-    onSave:v=>{v.number=flNum(v);if(!v.number)return;
-      const cn=flNum({number:v.c_number}),conn=!!(v.connecting&&cn);
-      const changed=v.number!==flNum(x)||v.depDate!==x.depDate;
-      const ch2=conn&&(cn!==flNum(c)||(v.c_date||"")!==(c.date||"")||!isConn(x));
-      let leg2=null;
-      if(conn){leg2={...c,number:cn,date:v.c_date||"",seat:v.c_seat||""};
-        if(ch2)Object.assign(leg2,{lookup:"",checked:null,status:"scheduled",newDep:"",gate:"",from:"",to:"",fromCity:"",toCity:"",airline:"",terminal:"",depDate:v.c_date||"",depTime:"",arrDate:"",arrTime:""})}
-      const nf={...x,who:v.who,number:v.number,depDate:v.depDate,seat:v.seat,connecting:conn,leg2,
-        ...(changed?{lookup:"",checked:null,gate:"",newDep:"",status:"scheduled"}:{})};
-      put("flights",nf);
-      if(flKeyOn()&&(changed||ch2||!x.lookup)){flTried[nf.id]=Date.now();setTimeout(()=>lookupFlight(nf,false),0)}},
-    onDelete:id?()=>remove("flights",id):null});
-}
-function editFlightDetails(id){
-  const x=S.flights.find(f=>f.id===id);if(!x)return;
-  const conn=isConn(x),c=x.leg2||{};
-  const fields=[
-    [{k:"from",l:"From (airport)",p:"e.g. LHR"},{k:"to",l:conn?"Change planes at (airport)":"To (airport)",p:conn?"e.g. DEL":"e.g. BKK"}],
-    [{k:"depTime",l:"Departs at (local)",t:"time"},{k:"terminal",l:"Terminal",p:"e.g. 5"}],
-    [{k:"arrDate",l:"Lands on",t:"date"},{k:"arrTime",l:"Lands at (local)",t:"time"}]];
-  if(conn)fields.push(
-    [{k:"c_depDate",l:flNum(c)+" leaves on",t:"date"},{k:"c_depTime",l:"Leaves at (local)",t:"time"}],
-    [{k:"c_to",l:"Final destination (airport)",p:"e.g. BKK"},{k:"c_terminal",l:"Terminal",p:"e.g. 3"}],
-    [{k:"c_arrDate",l:"Lands on",t:"date"},{k:"c_arrTime",l:"Lands at (local)",t:"time"}]);
-  openSheet({title:(conn?flNum(x)+" + "+flNum(c):(flNum(x)||"Flight"))+" times",
-    values:{...x,c_depDate:c.depDate||c.date||x.arrDate||"",c_depTime:c.depTime||"",c_to:c.to||"",c_terminal:c.terminal||"",c_arrDate:c.arrDate||"",c_arrTime:c.arrTime||""},fields,
-    onSave:v=>{
-      const out={...x,from:v.from,to:v.to,depTime:v.depTime,terminal:v.terminal,arrDate:v.arrDate,arrTime:v.arrTime};
-      if(out.arrDate&&x.depDate&&out.arrDate<x.depDate)out.arrDate=x.depDate;
-      if(conn){const l={...c,from:v.to||c.from||"",depDate:v.c_depDate,depTime:v.c_depTime,to:v.c_to,terminal:v.c_terminal,arrDate:v.c_arrDate,arrTime:v.c_arrTime};
-        if(l.arrDate&&l.depDate&&l.arrDate<l.depDate)l.arrDate=l.depDate;out.leg2=l}
-      put("flights",out)}});
-}
-function flightStatus(id){
-  const x=S.flights.find(f=>f.id===id);if(!x)return;
-  openSheet({title:(flNum(x)||"Flight")+" status",values:{...x,status:STATUS[x.status]?x.status:"scheduled"},fields:[
-    [{k:"status",l:"Status",t:"select",o:Object.entries(STATUS)},{k:"newDep",l:"New departure if delayed",t:"time"}],
-    [{k:"terminal",l:"Terminal"},{k:"gate",l:"Gate"}]],
-    onSave:v=>{if(v.status!=="delayed")v.newDep="";put("flights",{...x,...v,updated:Date.now()})}});
-}
-function flightKeySheet(){
-  const m=S.meta||{};
-  openSheet({title:"Automatic flight details",values:{flightKey:m.flightKey||""},fields:[
-    {k:"flightKey",l:"AeroDataBox key from RapidAPI (only you two can see it)",p:"Paste the X-RapidAPI-Key value"}],
-    onSave:v=>{putMeta({...m,flightKey:v.flightKey});flTried={};setTimeout(autoRefresh,800)}});
-}
-async function importFlights(){
-  if(readOnly)return;
-  const isT=s=>/^\d{1,2}:\d{2}$/.test(s||"");
-  for(const j of S.journeys.filter(j=>j.mode==="flight"&&!S.flights.some(f=>f.jid===j.id))){
-    const extra=[!isT(j.depTime)&&j.depTime?"Leaves "+j.depTime.toLowerCase():"",!isT(j.arrTime)&&j.arrTime?"lands "+j.arrTime.toLowerCase():""].filter(Boolean).join(", ");
-    await put("flights",{id:uid(),jid:j.id,who:"both",airline:"",number:"",from:j.from||"",to:j.to||"",depDate:j.depDate||"",depTime:isT(j.depTime)?j.depTime.padStart(5,"0"):"",arrDate:j.arrDate||"",arrTime:isT(j.arrTime)?j.arrTime.padStart(5,"0"):"",terminal:"",gate:"",seat:"",status:"scheduled",newDep:"",ref:j.ref||"",note:[j.note,extra].filter(Boolean).join(" · "),updated:null});
-  }
+  $("todoView").innerHTML=html;
 }
 function editTask(id){const x=S.tasks.find(t=>t.id===id);if(!x)return;const P=travellers();
   openSheet({title:"Edit to-do",values:{...x,kind:kindOf(x.kind),assignee:asg(x),costCur:x.costCur||"GBP"},fields:[{k:"title",l:"What needs doing"},
@@ -1219,21 +854,34 @@ function editTask(id){const x=S.tasks.find(t=>t.id===id);if(!x)return;const P=tr
     onSave:v=>{if(!v.title)return;put("tasks",{...x,...v})},onDelete:()=>remove("tasks",id)})}
 
 /* ---------- budget ---------- */
+const splitOf=e=>String(e.split)==="0"?"0":String(e.split)==="1"?"1":"both";
+const catOf=e=>CATS[e.cat]?e.cat:"other";
+let catView="all",logWho="all",logCat="all",fxAmt="",fxCur="";
+function localCur(date){const x=schedule().find(d=>d.date===date);return x&&x.country==="india"?"INR":x&&x.country==="thailand"?"THB":null}
 function ledger(){
-  const P=travellers(),net=[0,0],paid=[0,0],share=[0,0],cats={};
+  const P=travellers(),net=[0,0],paid=[0,0],share=[0,0],cats={all:{},0:{},1:{}},forT={both:0,"0":0,"1":0};
   for(const e of S.expenses){
-    const amt=Number(e.amount)||0,g=toGBP(amt,e.cur),p=Number(e.paidBy)===1?1:0,o=1-p;
+    const amt=Number(e.amount)||0,g=toGBP(amt,e.cur||"GBP"),p=Number(e.paidBy)===1?1:0,o=1-p;
     if(e.kind==="settle"){net[p]+=g;net[o]-=g;continue}
     paid[p]+=g;
-    const forW=e.split==="both"||e.split==null?"both":String(e.split);
-    const mine=forW==="both"?g/2:(Number(forW)===p?g:0),theirs=g-mine;
-    share[p]+=mine;share[o]+=theirs;net[p]+=theirs;net[o]-=theirs;
-    const c=CATS[e.cat]?e.cat:"other";cats[c]=(cats[c]||0)+g;
+    const w=splitOf(e),s=[w==="both"?g/2:(w==="0"?g:0),w==="both"?g/2:(w==="1"?g:0)];
+    share[0]+=s[0];share[1]+=s[1];net[p]+=s[o];net[o]-=s[o];
+    forT[w]+=g;
+    const c=catOf(e);cats.all[c]=(cats.all[c]||0)+g;[0,1].forEach(i=>{if(s[i])cats[i][c]=(cats[i][c]||0)+s[i]});
   }
-  return {P,net,paid,share,cats};
+  return {P,net,paid,share,cats,forT};
 }
+function ratesCard(){
+  const f=(v,c)=>{const dd=v<100?2:0;return CURS[c].s+v.toLocaleString("en-GB",{minimumFractionDigits:dd,maximumFractionDigits:dd})};
+  const col=(c,l)=>'<div><div class="rcol-h">'+l+'</div>'+[1,10,50,75,100,250].map(a=>'<div class="rt"><span class="rt-from">'+CURS[c].s+a+'</span><span class="rt-to"><b class="p-inr">'+f(conv(a,c,"INR"),"INR")+'</b><b class="p-thb">'+f(conv(a,c,"THB"),"THB")+'</b></span></div>').join("")+'</div>';
+  const d=S.meta&&S.meta.rateDate;
+  return '<div class="conv"><div class="group-h"><div class="eyebrow">Exchange rates'+(d?' · set '+esc(fmt(d,{day:"numeric",month:"short"})):'')+'</div>'+(readOnly?'':'<button class="btn ghost small" type="button" data-act="moneysettings">Update</button>')+'</div><div class="rlegend"><b class="p-inr">₹ Rupees</b><b class="p-thb">฿ Baht</b></div><div class="rcols">'+col("GBP","Pounds")+col("EUR","Euros")+'</div></div>';
+}
+function convOut(){const a=Number(fxAmt);if(!(a>0))return '<span class="hint">Type a price to see it in every currency</span>';return Object.keys(CURS).filter(k=>k!==fxCur).map(k=>'<b>'+money(conv(a,fxCur,k),k)+'</b>').join("")}
 function renderMoney(){
-  const el=$("moneyView"),{P,net,paid,share,cats}=ledger(),r=rate();
+  const el=$("moneyView"),{P,net,paid,share,cats,forT}=ledger();
+  if(!fxCur)fxCur=localCur(today())||P[0].cur;
+  const homes=[...new Set([P[0].cur,P[1].cur])];
   let html='',line,alt="";
   const owed=net[0];
   if(Math.abs(owed)<0.005)line=S.expenses.length?'You\'re all square.':'No spending logged yet.';
@@ -1241,47 +889,64 @@ function renderMoney(){
     line=esc(P[debtor].name)+' owes '+esc(P[creditor].name)+' <em>'+money(fromGBP(amt,P[debtor].cur),P[debtor].cur)+'</em>';
     if(P[debtor].cur!==P[creditor].cur)alt='That\'s '+money(fromGBP(amt,P[creditor].cur),P[creditor].cur)+' to '+esc(P[creditor].name);}
   html+='<div class="settle"><div class="jaali" aria-hidden="true"></div><div style="position:relative;display:grid;gap:8px"><div class="eyebrow">Settle up</div><div class="big2">'+line+'</div>'+(alt?'<div class="alt">'+alt+'</div>':'')+
-    '<div class="rate-line"><span>€1 = £'+r.toFixed(4)+' · £1 = €'+(1/r).toFixed(4)+(S.meta&&S.meta.rateDate?' · set '+esc(fmt(S.meta.rateDate,{day:"numeric",month:"short"})):'')+'</span></div>'+
-    (readOnly?'':'<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost small" type="button" data-act="settle">Record a payment</button><button class="btn ghost small" type="button" data-act="moneysettings">Rate &amp; budgets</button></div>')+'</div></div>';
+    '<div class="rate-line"><span>£1 = '+["EUR","INR","THB"].map(k=>money(perGBP(k),k)).join(" · ")+(S.meta&&S.meta.rateDate?' · set '+esc(fmt(S.meta.rateDate,{day:"numeric",month:"short"})):'')+'</span></div>'+
+    (readOnly?'':'<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost small" type="button" data-act="settle">Record a payment</button><button class="btn ghost small" type="button" data-act="moneysettings">Exchange rates</button></div>')+'</div></div>';
   if(!readOnly)html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+P.map((p,i)=>'<button class="btn'+(i?' ghost':'')+'" type="button" data-act="addexp" data-id="'+i+'">'+esc(p.name)+' spent…</button>').join("")+'</div>';
+  html+='<div class="conv"><div class="eyebrow">Quick converter</div><div class="conv-row"><input id="fxAmt" type="number" inputmode="decimal" min="0" step="any" placeholder="Price" value="'+esc(fxAmt)+'" aria-label="Amount to convert"><select id="fxCur" aria-label="Currency">'+CUR_OPTS.map(([v,l])=>'<option value="'+v+'"'+(fxCur===v?' selected':'')+'>'+esc(l)+'</option>').join("")+'</select></div><div class="conv-out" id="fxOut">'+convOut()+'</div></div>';
+  html+=ratesCard();
   html+='<div class="people">'+P.map((p,i)=>{
-    const sh=fromGBP(share[i],p.cur),pdv=fromGBP(paid[i],p.cur);
-    return '<div class="person"><h3>'+esc(p.name)+'</h3><div class="eyebrow">In '+(p.cur==="EUR"?"euros":"pounds")+'</div><div class="kvs"><span>Paid out</span><span>'+money(pdv,p.cur)+'</span><span>Share of costs</span><span>'+money(sh,p.cur)+'</span>'+
-      (p.budget!=null?'<span>Budget</span><span>'+money(p.budget,p.cur)+'</span><span>Left</span><span>'+money(p.budget-sh,p.cur)+'</span>':'')+'</div>'+
-      (p.budget?'<div class="bar"><i style="width:'+Math.min(100,Math.max(0,sh/p.budget*100)).toFixed(1)+'%"></i></div>':'')+'</div>'}).join("")+'</div>';
-  const catKeys=Object.keys(cats).sort((a,b)=>cats[b]-cats[a]),maxC=Math.max(1,...catKeys.map(k=>cats[k]));
-  if(catKeys.length)html+='<div class="group"><div class="group-h"><h2>Where it\'s going</h2><span class="eyebrow">in £</span></div><div class="cats">'+catKeys.map(k=>'<div class="cat"><span>'+CATS[k]+'</span><div class="cb"><i style="width:'+(cats[k]/maxC*100).toFixed(1)+'%"></i></div><span class="cv">'+money(cats[k],"GBP")+'</span></div>').join("")+'</div></div>';
-  const E=[...S.expenses].sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.created||0)-(a.created||0));
+    const c=p.cur,sh=fromGBP(share[i],c);
+    return '<div class="person"><h3>'+esc(p.name)+'</h3><div class="eyebrow">In '+(c==="EUR"?"euros":c==="GBP"?"pounds":c)+'</div><div class="kvs"><span>Paid out</span><span>'+money(fromGBP(paid[i],c),c)+'</span><span>Just for '+esc(p.name)+'</span><span>'+money(fromGBP(forT[String(i)],c),c)+'</span><span>Half of shared</span><span>'+money(fromGBP(forT.both/2,c),c)+'</span><span><b style="color:var(--ink)">Total spend</b></span><span>'+money(sh,c)+'</span>'+'</div></div>'}).join("")+'</div>';
+  const tot=forT.both+forT["0"]+forT["1"];
+  if(tot>0)html+='<div class="group"><div class="group-h"><h2>Who it was for</h2></div><div class="fortiles">'+[["both","Both of us"],["0","Just "+P[0].name],["1","Just "+P[1].name]].map(([k,l])=>'<div class="ft ft-'+k+'"><div class="eyebrow">'+esc(l)+'</div><b>'+money(fromGBP(forT[k],homes[0]),homes[0])+'</b>'+(homes[1]?'<small>'+money(fromGBP(forT[k],homes[1]),homes[1])+'</small>':'')+'</div>').join("")+'</div></div>';
+  const src=cats[catView]||cats.all,cvCur=catView==="all"?homes[0]:P[Number(catView)].cur;
+  const catKeys=Object.keys(src).sort((a,b)=>src[b]-src[a]),maxC=Math.max(1e-9,...catKeys.map(k=>src[k])),sumC=catKeys.reduce((a,k)=>a+src[k],0);
+  if(tot>0){
+    html+='<div class="group"><div class="group-h"><h2>Where it\'s going</h2><span class="eyebrow">in '+esc(cvCur)+'</span></div><div class="chips" role="group" aria-label="Whose spending">'+[["all","Everything"],["0",P[0].name+"'s share"],["1",P[1].name+"'s share"]].map(([v,l])=>'<button type="button" class="chip" data-act="catview" data-id="'+v+'" aria-pressed="'+(catView===v)+'">'+esc(l)+'</button>').join("")+'</div>';
+    html+=catKeys.length?'<div class="cats">'+catKeys.map(k=>'<div class="cat"><span>'+CATS[k]+'</span><div class="cb"><i style="width:'+(src[k]/maxC*100).toFixed(1)+'%"></i></div><span class="cv">'+money(fromGBP(src[k],cvCur),cvCur)+'<span class="pct">'+Math.round(src[k]/sumC*100)+'%</span></span></div>').join("")+'</div>':'<div class="notice">Nothing in this view yet.</div>';
+    html+='</div>';
+  }
+  const used=Object.keys(CATS).filter(k=>S.expenses.some(e=>e.kind!=="settle"&&catOf(e)===k));
+  if(logCat!=="all"&&!used.includes(logCat))logCat="all";
+  const E=[...S.expenses].sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.created||0)-(a.created||0))
+    .filter(e=>logWho==="all"||(e.kind!=="settle"&&splitOf(e)===logWho)).filter(e=>logCat==="all"||(e.kind!=="settle"&&catOf(e)===logCat));
   html+='<div class="group"><div class="group-h"><h2>Spending log</h2><span class="eyebrow">'+E.length+' entr'+(E.length===1?"y":"ies")+'</span></div>';
-  if(!E.length)html+='<div class="empty"><h3>Nothing logged yet</h3><div>Each of you adds what you spend in your own currency. Say whether it was for both of you or just one, and the page works out who owes whom.</div></div>';
-  else html+='<ul class="list">'+E.map(e=>{const p=Number(e.paidBy)===1?1:0,o=1-p,amt=Number(e.amount)||0;
-    const forW=e.kind==="settle"?"Paid back "+P[o].name:(e.split==="both"||e.split==null?"Split 50/50":(Number(e.split)===p?"Just for "+P[p].name:"For "+P[o].name));
-    const alt2=e.cur==="EUR"?money(toGBP(amt,"EUR"),"GBP"):money(fromGBP(amt,"EUR"),"EUR");
-    return '<li class="exp" data-act="editexp" data-id="'+esc(e.id)+'" tabindex="0"><div style="min-width:0"><div class="t">'+esc(e.kind==="settle"?"Payment":(e.desc||CATS[e.cat]||"Expense"))+'</div><div class="m">'+esc(P[p].name)+' paid · '+esc(forW)+(e.date?' · '+esc(fmt(e.date)):'')+(e.kind!=="settle"&&CATS[e.cat]?' · '+CATS[e.cat]:'')+'</div></div><div class="a">'+money(amt,e.cur||"GBP")+'<small>≈ '+alt2+'</small></div></li>'}).join("")+'</ul>';
+  if(S.expenses.length)html+='<div style="display:grid;gap:8px"><div class="chips" role="group" aria-label="Who it was for">'+[["all","All"],["both","Shared"],["0","Just "+P[0].name],["1","Just "+P[1].name]].map(([v,l])=>'<button type="button" class="chip" data-act="logwho" data-id="'+v+'" aria-pressed="'+(logWho===v)+'">'+esc(l)+'</button>').join("")+'</div>'+
+    (used.length>1?'<div class="chips" role="group" aria-label="Category">'+[["all","All categories"],...used.map(k=>[k,CATS[k]])].map(([v,l])=>'<button type="button" class="chip" data-act="logcat" data-id="'+v+'" aria-pressed="'+(logCat===v)+'">'+esc(l)+'</button>').join("")+'</div>':'')+'</div>';
+  if(!S.expenses.length)html+='<div class="empty"><h3>Nothing logged yet</h3><div>Add what you spend in whatever currency you paid in (rupees, baht, pounds or euros). Pick a category and whether it was for both of you or just one, and the page converts it and works out who owes whom.</div></div>';
+  else if(!E.length)html+='<div class="notice">Nothing matches these filters.</div>';
+  else html+='<ul class="list">'+E.map(e=>{const p=Number(e.paidBy)===1?1:0,o=1-p,amt=Number(e.amount)||0,cur=e.cur||"GBP",w=splitOf(e);
+    const forW=e.kind==="settle"?"Paid back "+P[o].name:(w==="both"?"Shared 50/50":"Just for "+P[Number(w)].name);
+    const alt2=homes.filter(k=>k!==cur).map(k=>money(conv(amt,cur,k),k)).join(" · ");
+    return '<li class="exp" data-act="editexp" data-id="'+esc(e.id)+'" tabindex="0"><div style="min-width:0"><div class="t">'+esc(e.kind==="settle"?"Payment":(e.desc||CATS[catOf(e)]))+'</div><div class="m">'+esc(P[p].name)+' paid · '+esc(forW)+(e.date?' · '+esc(fmt(e.date)):'')+(e.kind!=="settle"?' · '+CATS[catOf(e)]:'')+'</div></div><div class="a">'+money(amt,cur)+(alt2?'<small>≈ '+alt2+'</small>':'')+'</div></li>'}).join("")+'</ul>';
   html+='</div>';
   el.innerHTML=html;
 }
 function editExpense(id,payer,settle){
-  const P=travellers();
-  const x=id?S.expenses.find(e=>e.id===id):{id:uid(),kind:settle?"settle":"spend",desc:"",amount:null,cur:P[payer||0].cur,paidBy:String(payer||0),split:"both",cat:"food",date:today(),created:Date.now()};
+  const P=travellers(),d0=today();
+  const x=id?S.expenses.find(e=>e.id===id):{id:uid(),kind:settle?"settle":"spend",desc:"",amount:null,cur:(settle?null:localCur(d0))||P[payer||0].cur,paidBy:String(payer||0),split:"both",cat:"food",date:d0,created:Date.now()};
   if(!x)return;
   const isSettle=x.kind==="settle",fields=[];
-  if(!isSettle)fields.push({k:"desc",l:"What for",p:"e.g. Hostel in Jaipur, 2 nights"});
-  fields.push([{k:"amount",l:"Amount",t:"number"},{k:"cur",l:"Currency",t:"select",o:[["GBP","£ GBP"],["EUR","€ EUR"]]}]);
+  if(!isSettle)fields.push({k:"desc",l:"What for",p:"e.g. Thali lunch, tip for driver"});
+  fields.push([{k:"amount",l:"Amount",t:"number"},{k:"cur",l:"Paid in",t:"select",o:CUR_OPTS}]);
   fields.push([{k:"paidBy",l:isSettle?"Who paid it back":"Who paid",t:"select",o:P.map((p,i)=>[String(i),p.name])},{k:"date",l:"Date",t:"date"}]);
   if(!isSettle)fields.push([{k:"split",l:"Who it was for",t:"select",o:[["both","Both of us, 50/50"],["0","Just "+P[0].name],["1","Just "+P[1].name]]},{k:"cat",l:"Category",t:"select",o:Object.entries(CATS)}]);
-  openSheet({title:isSettle?(id?"Edit payment":"Record a payment"):(id?"Edit spending":"Add spending"),values:{...x,paidBy:String(x.paidBy??0),split:x.split==null?"both":String(x.split)},fields,
+  openSheet({title:isSettle?(id?"Edit payment":"Record a payment"):(id?"Edit spending":"Add spending"),values:{...x,cur:x.cur||"GBP",paidBy:String(x.paidBy??0),split:splitOf(x),cat:catOf(x)},fields,
+    after:()=>{const a=$("f_amount"),c=$("f_cur");if(!a||!c)return;const h=document.createElement("div");h.className="hint";h.setAttribute("aria-live","polite");a.closest(".two").after(h);
+      const up=()=>{const v=Number(a.value);h.textContent=v>0?"≈ "+Object.keys(CURS).filter(k=>k!==c.value).map(k=>money(conv(v,c.value,k),k)).join(" · "):"Type the price in the currency you paid in"};a.addEventListener("input",up);c.addEventListener("change",up);up()},
     onSave:v=>{if(!(Number(v.amount)>0))return;put("expenses",{...x,...v,paidBy:Number(v.paidBy)})},onDelete:id?()=>remove("expenses",id):null});
 }
 function moneySettings(){
   const P=travellers(),m=S.meta||{};
-  openSheet({title:"Rate & budgets",values:{n0:P[0].name,c0:P[0].cur,b0:P[0].budget,n1:P[1].name,c1:P[1].cur,b1:P[1].budget,rate:rate()},fields:[
-    {k:"rate",l:"Exchange rate: £ per €1",t:"number"},
+  const r4=(v,n)=>Number(v.toFixed(n));
+  openSheet({title:"Exchange rates",values:{n0:P[0].name,c0:P[0].cur,b0:P[0].budget,n1:P[1].name,c1:P[1].cur,b1:P[1].budget,fxEUR:r4(perGBP("EUR"),4),fxINR:r4(perGBP("INR"),2),fxTHB:r4(perGBP("THB"),2)},fields:[
+    {k:"fxEUR",l:"Euros per £1",t:"number"},
+    [{k:"fxINR",l:"Rupees per £1",t:"number"},{k:"fxTHB",l:"Baht per £1",t:"number"}],
     [{k:"n0",l:"Traveller 1"},{k:"c0",l:"Tracks in",t:"select",o:[["GBP","£ GBP"],["EUR","€ EUR"]]}],
-    {k:"b0",l:"Their trip budget (optional)",t:"number"},
-    [{k:"n1",l:"Traveller 2"},{k:"c1",l:"Tracks in",t:"select",o:[["GBP","£ GBP"],["EUR","€ EUR"]]}],
-    {k:"b1",l:"Their trip budget (optional)",t:"number"}],
-    onSave:v=>{const nr=Number(v.rate)>0?Number(v.rate):rate();putMeta({...m,rate:nr,rateDate:nr!==rate()?today():(m.rateDate||""),travellers:[{name:v.n0||"Traveller 1",cur:v.c0,budget:v.b0},{name:v.n1||"Traveller 2",cur:v.c1,budget:v.b1}]})}});
+    [{k:"n1",l:"Traveller 2"},{k:"c1",l:"Tracks in",t:"select",o:[["GBP","£ GBP"],["EUR","€ EUR"]]}]],
+    after:()=>{const f=$("f_fxEUR");if(f){const h=document.createElement("div");h.className="hint";h.textContent="Check today's rates in your bank or Revolut/Wise app and type them here. Every amount on the page converts with these.";f.closest(".field").before(h)}},
+    onSave:v=>{const fx={};["EUR","INR","THB"].forEach(k=>{const n=Number(v["fx"+k]);fx[k]=n>0?n:perGBP(k)});const changed=["EUR","INR","THB"].some(k=>Math.abs(fx[k]/perGBP(k)-1)>0.0005);
+      putMeta({...m,fx,rate:1/fx.EUR,rateDate:changed?today():(m.rateDate||""),travellers:[{name:v.n0||"Traveller 1",cur:v.c0,budget:null},{name:v.n1||"Traveller 2",cur:v.c1,budget:null}]})}});
 }
 
 /* ---------- diary ---------- */
@@ -1382,7 +1047,7 @@ function openLightbox(noteId,i){
 }
 
 /* ---------- sheet editor ---------- */
-function openSheet({title,fields,values,onSave,onDelete,focus}){
+function openSheet({title,fields,values,onSave,onDelete,focus,after}){
   if(readOnly)return;
   const root=$("sheetRoot");
   const f=fields.map(row=>{
@@ -1391,12 +1056,11 @@ function openSheet({title,fields,values,onSave,onDelete,focus}){
       let input;
       if(fd.t==="select")input='<select id="'+id+'">'+fd.o.map(([val,lab])=>'<option value="'+esc(val)+'"'+(String(val)===String(v)?" selected":"")+'>'+esc(lab)+'</option>').join("")+'</select>';
       else if(fd.t==="textarea")input='<textarea id="'+id+'" placeholder="'+esc(fd.p||"")+'">'+esc(v)+'</textarea>';
-      else if(fd.t==="check")return '<label class="toggle"'+(fd.showIf?' data-show="'+esc(fd.showIf)+'"':'')+'><input type="checkbox" id="'+id+'"'+(v?" checked":"")+'> '+esc(fd.l)+'</label>';
+      else if(fd.t==="check")return '<label class="toggle"><input type="checkbox" id="'+id+'"'+(v?" checked":"")+'> '+esc(fd.l)+'</label>';
       else input='<input id="'+id+'" type="'+(fd.t||"text")+'" value="'+esc(v)+'" placeholder="'+esc(fd.p||"")+'"'+(fd.t==="number"?' inputmode="decimal" min="0" step="any"':'')+'>';
-      return '<div class="field"'+(fd.showIf&&!Array.isArray(row)?' data-show="'+esc(fd.showIf)+'"':'')+'><label for="'+id+'">'+esc(fd.l)+'</label>'+input+(fd.h?'<span class="fhint">'+esc(fd.h)+'</span>':'')+'</div>';
+      return '<div class="field"><label for="'+id+'">'+esc(fd.l)+'</label>'+input+'</div>';
     }).join("");
-    const r0=Array.isArray(row)?row[0]:null;
-    return Array.isArray(row)?'<div class="two"'+(r0&&r0.showIf?' data-show="'+esc(r0.showIf)+'"':'')+'>'+cells+'</div>':cells;
+    return Array.isArray(row)?'<div class="two">'+cells+'</div>':cells;
   }).join("");
   root.innerHTML='<div class="sheet-bg" id="sheetBg"><form class="sheet" id="sheetForm" role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><h2>'+esc(title)+'</h2>'+f+
     '<div class="sheet-actions">'+(onDelete?'<button type="button" class="btn danger" id="sDel">Delete</button>':'<span></span>')+'<div><button type="button" class="btn ghost" id="sCancel">Cancel</button><button type="submit" class="btn">Save</button></div></div></form></div>';
@@ -1409,16 +1073,14 @@ function openSheet({title,fields,values,onSave,onDelete,focus}){
   $("sheetForm").addEventListener("submit",e=>{e.preventDefault();const out={};
     fields.flat().forEach(fd=>{const el=$("f_"+fd.k);out[fd.k]=fd.t==="check"?el.checked:fd.t==="number"?(el.value===""?null:Number(el.value)):el.value.trim()});
     onSave(out);close()});
-  const syncShow=()=>root.querySelectorAll("[data-show]").forEach(n=>{const c=$("f_"+n.dataset.show);n.hidden=!(c&&c.checked)});
-  root.querySelectorAll("[data-show]").forEach(n=>{const c=$("f_"+n.dataset.show);if(c&&!c.dataset.watch){c.dataset.watch=1;c.addEventListener("change",syncShow)}});
-  syncShow();
+  if(after)after(root);
   const first=focus&&$("f_"+focus);if(first)first.focus();
 }
 
 /* ---------- events ---------- */
 function showTab(t){tab=t;
   document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===t));
-  ["days","flights","book","money","diary"].forEach(k=>$("p-"+k).hidden=k!==t);
+  ["days","book","money","diary"].forEach(k=>$("p-"+k).hidden=k!==t);
   renderHero();
   try{localStorage.setItem("ind-th-tab3",t)}catch(e){}}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{showTab(b.dataset.tab);window.scrollTo({top:0})});
@@ -1430,18 +1092,14 @@ $("editTrip").onclick=editTrip;
 document.addEventListener("input",e=>{
   if(e.target.id==="quick"&&sel)drafts[sel]=e.target.value;
   if(e.target.id==="add-title")addVals.title=e.target.value;
-  if(e.target.id==="pack-title")packAdd.title=e.target.value;
+  if(e.target.id==="fxAmt"){fxAmt=e.target.value;const o=$("fxOut");if(o)o.innerHTML=convOut()}
 });
 document.addEventListener("change",e=>{
   if(e.target.id==="add-kind")addVals.kind=e.target.value;
   if(e.target.id==="add-who")addVals.assignee=e.target.value;
-  if(e.target.id==="pack-cat")packAdd.cat=e.target.value;
+  if(e.target.id==="fxCur"){fxCur=e.target.value;const o=$("fxOut");if(o)o.innerHTML=convOut()}
 });
 document.addEventListener("submit",e=>{
-  const pf=e.target.closest&&e.target.closest(".pack-add");
-  if(pf){e.preventDefault();const inp=$("pack-title"),title=((inp&&inp.value)||"").trim();if(!title){if(inp)inp.focus();return}
-    const maxO=Math.max(0,...S.packing.map(x=>x.order||0));packAdd.title="";inp.value="";inp.focus();
-    put("packing",{id:uid(),who:packWho,cat:packAdd.cat,title,note:"",done:false,order:maxO+1});return}
   const f=e.target.closest&&e.target.closest(".inline-add");if(!f)return;e.preventDefault();
   const inp=$("add-title"),title=((inp&&inp.value)||"").trim();if(!title){if(inp)inp.focus();return}
   const maxO=Math.max(0,...S.tasks.map(t=>t.order||0));
@@ -1472,24 +1130,11 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-act]");if
     case"editexp":editExpense(id);break;
     case"settle":editExpense(null,0,true);break;
     case"moneysettings":moneySettings();break;
-    case"todomode":todoMode=id==="packing"?"packing":"tasks";try{localStorage.setItem("ind-th-todomode",todoMode)}catch(e){}renderTasks();break;
-    case"packwho":packWho=id==="1"?"1":"0";try{localStorage.setItem("ind-th-packwho",packWho)}catch(e){}renderTasks();break;
-    case"packstart":packSeed(STARTER);break;
-    case"packcopy":{const o=packWho==="1"?"0":"1";packSeed(S.packing.filter(x=>String(x.who)===o).sort((a,b)=>(a.order||0)-(b.order||0)).map(x=>[x.cat,x.title]));break}
-    case"packtoggle":{const x=S.packing.find(p=>p.id===id);if(x)put("packing",{...x,done:!x.done});break}
-    case"packedit":editPack(id);break;
-    case"packdel":remove("packing",id);break;
-    case"flwho":flWho=id;renderFlights();break;
-    case"addflight":editFlight(null);break;
-    case"editflight":editFlight(id);break;
-    case"flstatus":flightStatus(id);break;
-    case"flrefresh":{const f=S.flights.find(x=>x.id===id);if(f)lookupFlight(f,false);break}
-    case"fldetails":editFlightDetails(id);break;
-    case"flkey":flightKeySheet();break;
-    case"flimport":importFlights();break;
-    case"gotoflights":showTab("flights");window.scrollTo({top:0});break;
+    case"catview":catView=id;renderMoney();break;
+    case"logwho":logWho=id;renderMoney();break;
+    case"logcat":logCat=id;renderMoney();break;
   }});
-document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".ov,.journey,.exp,.fl-mini"))e.target.click()});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".ov,.journey,.exp"))e.target.click()});
 })();
 </script>
 </body>
