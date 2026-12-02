@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="en-GB">
 <head>
@@ -79,7 +80,7 @@ header.top>div{min-width:0;display:grid;gap:2px}
 .hero-in .toran{width:calc(100% + 24px);max-width:none;justify-self:center;margin:14px 0 -24px}
 .hero .eyebrow{color:var(--hero-muted)}
 .big{font-family:var(--f-display);color:var(--hero-gold);font-size:clamp(96px,30vw,168px);line-height:.95;font-variant-numeric:tabular-nums;margin-top:6px}
-.big.word{font-size:clamp(64px,18vw,104px)}
+.big.word{font-size:clamp(56px,16vw,96px)}
 .big-lab{font-family:var(--f-display);font-size:clamp(22px,5.8vw,30px)}
 .hero-date{color:var(--hero-muted);font-size:15px}
 .hero-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
@@ -311,6 +312,7 @@ section.panel{display:grid;gap:18px;padding-top:18px;min-width:0}
 .mchip{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;border-radius:999px;padding:3px 11px 3px 8px;background:var(--paper);border:1px solid var(--line)}
 .mchip i,.mood i{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
 .m-amazing{background:var(--marigold)} .m-happy{background:var(--peacock)} .m-chill{background:var(--iris)} .m-tired{background:var(--muted)} .m-rough{background:var(--rani)}
+.m-excited{background:#E0578F} .m-grateful{background:#C2410C} .m-adventurous{background:#15803D} .m-inspired{background:#7C3AED} .m-full{background:#A16207} .m-hot{background:#DC2626} .m-overwhelmed{background:#0E7490} .m-frustrated{background:#9F1239} .m-homesick{background:#2563EB} .m-poorly{background:#65A30D}
 .best{background:var(--marigold-soft);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
 .best .eyebrow{color:var(--marigold-ink)}
 .best div:last-child{font-family:var(--f-display);font-size:18px;line-height:1.3;overflow-wrap:anywhere}
@@ -426,6 +428,30 @@ section.panel{display:grid;gap:18px;padding-top:18px;min-width:0}
 .verd.like{background:var(--peacock-soft);color:var(--peacock)}
 .verd.dislike{background:var(--rani-soft);color:var(--rani)}
 .pill.meal{background:var(--marigold-soft);color:var(--marigold-ink)}
+.rlegend2{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);padding-top:2px}
+.rrow{display:grid;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
+.rdiv{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.rdiv span{font-family:var(--f-display);font-size:20px;line-height:1.1}
+.rdiv small{font-size:13px;color:var(--muted)}
+.rscale{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.rscale button{border:1px solid var(--line);background:var(--paper);border-radius:12px;min-height:52px;cursor:pointer;color:var(--muted);display:grid;place-items:center;align-content:center;gap:1px;padding:4px 2px}
+.rscale button svg{width:30px;height:30px}
+.rscale .r1{color:var(--rani)} .rscale .r2{color:#D9567F} .rscale .r3{color:var(--marigold-ink)} .rscale .r4{color:#2C9A8F} .rscale .r5{color:var(--peacock)}
+.rscale .rskip svg{width:20px;height:20px}
+.rscale .rskip small{font-size:10.5px;line-height:1.1;font-weight:600;text-align:center}
+.rscale button[aria-pressed="true"]{color:var(--on-accent);border-color:transparent}
+.rscale .rskip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.rscale .r1[aria-pressed="true"]{background:var(--rani)}
+.rscale .r2[aria-pressed="true"]{background:#D9567F}
+.rscale .r3[aria-pressed="true"]{background:var(--marigold)}
+.rscale .r4[aria-pressed="true"]{background:#2C9A8F}
+.rscale .r5[aria-pressed="true"]{background:var(--peacock)}
+.rbadge{width:38px;height:38px;border-radius:50%;display:grid;place-items:center}
+.rbadge svg{width:28px;height:28px}
+.rskipped{font-size:12px;color:var(--muted);font-weight:600;white-space:normal;line-height:1.2}
+.rbadge.hi{background:var(--peacock-soft);color:var(--peacock)}
+.rbadge.mid{background:var(--marigold-soft);color:var(--marigold-ink)}
+.rbadge.lo{background:var(--rani-soft);color:var(--rani)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -462,13 +488,13 @@ section.panel{display:grid;gap:18px;padding-top:18px;min-width:0}
     </div>
   </header>
 
-  <section class="hero" id="hero" aria-label="Countdown">
+  <section class="hero" id="hero" aria-label="Days left on the trip">
     <div class="arch">
       <div class="jaali" aria-hidden="true"></div>
       <div class="hero-in" id="heroIn">
-        <div class="eyebrow">Countdown to take-off</div>
+        <div class="eyebrow">Days left on the trip</div>
         <div class="big">–</div>
-        <div class="big-lab">Add your leaving date</div>
+        <div class="big-lab">Add your trip dates</div>
       </div>
     </div>
   </section>
@@ -477,7 +503,6 @@ section.panel{display:grid;gap:18px;padding-top:18px;min-width:0}
 
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button class="tab" role="tab" aria-selected="true" data-tab="days"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Itinerary</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M3.5 6l1.5 1.5L8 4.5M3.5 12l1.5 1.5L8 10.5M3.5 18l1.5 1.5L8 16.5"/></svg><span>To-do</span></button>
     <button class="tab" role="tab" aria-selected="false" data-tab="money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M15.5 14.5h2.5"/></svg><span>Budget</span></button>
     <button class="tab" role="tab" aria-selected="false" data-tab="diary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2.5"/><path d="M8.5 6l1.5-2.5h4L15.5 6"/><circle cx="12" cy="13" r="3.5"/></svg><span>Diary</span></button>
     <button class="tab" role="tab" aria-selected="false" data-tab="harass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5V4a1.5 1.5 0 0 1 3 0v6.5M14 10.5V5.5a1.5 1.5 0 0 1 3 0V13M17 12a1.5 1.5 0 0 1 3 0v2a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L4.3 14.6a1.5 1.5 0 0 1 2.4-1.8L8 14.5"/></svg><span>Harassed</span></button>
@@ -488,24 +513,6 @@ section.panel{display:grid;gap:18px;padding-top:18px;min-width:0}
     <div id="dayPlanner" style="display:grid;gap:18px;min-width:0"></div>
   </section>
 
-  <section class="panel" id="p-book" hidden>
-    <div id="todoView" style="display:grid;gap:18px;min-width:0"></div>
-    <div class="group">
-      <div class="group-h"><h2>Good to know</h2></div>
-      <div class="facts">
-        <div class="fact in"><h3>India</h3><dl>
-          <dt>Money</dt><dd>₹ Rupee (INR)</dd>
-          <dt>Time</dt><dd>UTC+5:30</dd>
-          <dt>Plugs</dt><dd>C · D · M</dd>
-          <dt>Entry</dt><dd>e-Visa before you fly</dd></dl></div>
-        <div class="fact th"><h3>Thailand</h3><dl>
-          <dt>Money</dt><dd>฿ Baht (THB)</dd>
-          <dt>Time</dt><dd>UTC+7</dd>
-          <dt>Plugs</dt><dd>A · B · C · O</dd>
-          <dt>Entry</dt><dd>Arrival card online</dd></dl></div>
-      </div>
-    </div>
-  </section>
 
   <section class="panel" id="p-money" hidden>
     <div id="moneyView" style="display:grid;gap:18px;min-width:0"></div>
@@ -525,7 +532,7 @@ section.panel{display:grid;gap:18px;padding-top:18px;min-width:0}
   </section>
 
   <section class="panel" id="p-food" hidden>
-    <div class="group-h"><div><h2>Food log</h2><div class="hint">Everything we've eaten, and whether it was a hit.</div></div></div>
+    <div class="group-h"><div><h2>Food log</h2><div class="hint">Everything we've eaten, and how we each felt about it.</div></div></div>
     <div id="foodView" style="display:grid;gap:18px;min-width:0"></div>
   </section>
   <footer class="foot"><span id="whoAmI"></span><span class="sync" id="sync"><i></i>Synced</span><button class="edit-link" id="signOut" type="button">Sign out</button></footer>
@@ -545,7 +552,7 @@ const AREAS={prep:"Before you go",india:"India",thailand:"Thailand"};
 const KINDS={book:"To book",trip:"Day trip",arrange:"To arrange"};
 const MODES={flight:"Flight",train:"Train",bus:"Bus",ferry:"Ferry",car:"Taxi / car",other:"Other"};
 const CATS={food:"Food & drink",tips:"Tips",gifts:"Gifts",personal:"Personal",stay:"Stays",transport:"Transport",activities:"Activities",shopping:"Shopping",other:"Other"};
-const MOODS=[["amazing","Amazing"],["happy","Happy"],["chill","Chilled"],["tired","Tired"],["rough","Rough day"]];
+const MOODS=[["amazing","Amazing"],["happy","Happy"],["excited","Excited"],["grateful","Grateful"],["adventurous","Adventurous"],["inspired","Inspired"],["chill","Chilled"],["full","Stuffed"],["tired","Tired"],["hot","Hot & sweaty"],["overwhelmed","Overwhelmed"],["frustrated","Frustrated"],["homesick","Homesick"],["poorly","Poorly"],["rough","Rough day"]];
 const MOODN=Object.fromEntries(MOODS);
 const isFood=n=>!!n&&n.kind==="food";
 const DEFAULTS=[["prep","arrange","Agree rough route and dates together"],["prep","book","Flights UK → India"],["prep","book","Flight India → Thailand"],["prep","book","Flight home from Thailand"],["prep","book","Travel insurance for both of you"],["prep","arrange","Apply for India e-Visa (passport needs 6+ months left)"],["prep","arrange","Check Thailand entry rules and do the arrival card before landing"],["prep","book","Travel clinic: vaccines and malaria advice, 6–8 weeks before"],["prep","arrange","Low-fee travel card and tell your banks"],["prep","arrange","eSIM or local SIM for both countries"],["prep","arrange","Share copies of passports, visas and insurance"],["india","book","First night's stay in India"],["india","book","Long-distance trains (popular routes sell out early)"],["india","arrange","Pick must-sees and the route between cities"],["india","book","Any internal flights"],["thailand","book","First night's stay in Thailand"],["thailand","arrange","Choose islands vs north, and the order"],["thailand","book","Ferries and transfers between islands"],["thailand","trip","Tours, cooking class or diving"]];
@@ -703,32 +710,30 @@ function render(){
   renderHero();
   const act=document.activeElement;
   if(act&&$("dayPlanner").contains(act)&&act.matches("textarea,input")){pendingDays=true}else renderDays();
-  keepFocus(renderTasks);keepFocus(renderMoney);renderNotes();keepFocus(renderHarass);keepFocus(renderFood);
+  keepFocus(renderMoney);renderNotes();keepFocus(renderHarass);keepFocus(renderFood);
 }
 function renderHero(){
   const m=S.meta||{},t=today(),mini=$("miniCount");
-  let big='<div class="big">–</div>',lab="Add your leaving date",date="",chips=[],btn="",miniTxt="";
-  const firstDep=S.journeys.map(j=>j.depDate).filter(Boolean).sort()[0];
-  const leave=m.start&&firstDep&&firstDep<m.start&&dayDiff(firstDep,m.start)<=2?firstDep:m.start;
-  if(m.start){
-    const until=dayDiff(t,leave);
-    if(until>0){
-      big='<div class="big">'+until+'</div>';lab=until===1?"day until we fly":"days until we fly";
-      date="Leaving "+fmt(leave,{weekday:"long",day:"numeric",month:"long"});
-      const w=Math.floor(until/7),d=until%7;
-      if(w)chips.push(w+" week"+(w>1?"s":"")+(d?", "+d+" day"+(d>1?"s":""):""));
-      miniTxt=until+(until===1?" day":" days")+" to go";
-    }else if(m.end&&dayDiff(t,m.end)>=0){
+  let big='<div class="big">–</div>',lab="Add your trip dates",date="",chips=[],btn="",miniTxt="";
+  if(m.start&&m.end){
+    const total=dayDiff(m.start,m.end)+1,dayN=dayDiff(m.start,t)+1,left=dayDiff(t,m.end);
+    if(dayN<1){
+      big='<div class="big">'+total+'</div>';lab="days on the trip";
+      date="Starts "+fmt(m.start,{weekday:"long",day:"numeric",month:"long"});
+      miniTxt=total+" days";
+    }else if(left>=0){
       const x=schedule().find(s=>s.date===t);
-      big='<div class="big word">Day '+(1-until)+'</div>';lab=x&&x.place?"in "+x.place:"of the trip";
-      date=fmt(t,{weekday:"long",day:"numeric",month:"long"});
-      miniTxt="Day "+(1-until)+" of "+(dayDiff(m.start,m.end)+1);
+      if(left===0){big='<div class="big word">Last day</div>';lab=x&&x.place?"in "+x.place:"of the trip"}
+      else{big='<div class="big">'+left+'</div>';lab=left===1?"day left":"days left"}
+      date="Home "+fmt(m.end,{weekday:"long",day:"numeric",month:"long"});
+      chips.push("Day "+dayN+" of "+total);
+      if(x&&x.place&&left>0)chips.push("Today in "+x.place);
+      miniTxt=left===0?"Last day":left+(left===1?" day":" days")+" left";
     }else{big='<div class="big word">Home</div>';lab="What a trip";miniTxt="Trip done"}
-    if(m.end)chips.push((dayDiff(m.start,m.end)+1)+"-day trip");
-  }else if(!readOnly)btn='<button class="btn gold" type="button" data-act="trip">Set our leaving date</button>';
-  const nj=S.journeys.filter(j=>j.depDate&&j.depDate>=t&&j.depDate!==leave).sort((a,b)=>a.depDate.localeCompare(b.depDate))[0];
-  if(nj)chips.push("Next: "+(MODES[nj.mode]||"Travel").toLowerCase()+" to "+(nj.to||"?")+", "+fmt(nj.depDate,{day:"numeric",month:"short"}));
-  $("heroIn").innerHTML='<div class="eyebrow">Countdown to take-off</div>'+big+'<div class="big-lab">'+esc(lab)+'</div>'+(date?'<div class="hero-date">'+esc(date)+'</div>':'')+(chips.length?'<div class="hero-row">'+chips.map(c=>'<span>'+esc(c)+'</span>').join("")+'</div>':'')+'<div class="toran" aria-hidden="true"></div>'+btn;
+  }else if(!readOnly)btn='<button class="btn gold" type="button" data-act="trip">Add our trip dates</button>';
+  const nj=S.journeys.filter(j=>j.depDate&&j.depDate>=t).sort((a,b)=>a.depDate.localeCompare(b.depDate))[0];
+  if(nj&&m.end&&t<=m.end)chips.push("Next: "+(MODES[nj.mode]||"Travel").toLowerCase()+" to "+(nj.to||"?")+", "+fmt(nj.depDate,{day:"numeric",month:"short"}));
+  $("heroIn").innerHTML='<div class="eyebrow">Days left on the trip</div>'+big+'<div class="big-lab">'+esc(lab)+'</div>'+(date?'<div class="hero-date">'+esc(date)+'</div>':'')+(chips.length?'<div class="hero-row">'+chips.map(c=>'<span>'+esc(c)+'</span>').join("")+'</div>':'')+'<div class="toran" aria-hidden="true"></div>'+btn;
   $("hero").hidden=tab!=="days";
   mini.textContent=miniTxt;mini.hidden=tab==="days"||!miniTxt;
 }
@@ -1162,46 +1167,59 @@ function renderHarass(){
 }
 
 /* ---------- food log ---------- */
-const MEALS={starter:"Starter",main:"Main",snack:"Snack",dessert:"Dessert"};
-const VERDICTS={like:"Liked",dislike:"Disliked"};
 const FOOD_PLACES=["Delhi","Agra","Jaipur","Mumbai","Bangkok"];
-const foodDraft={item:"",from:"",who:"0",verdict:"like"};
+const RATES=[[1,"Hated it"],[2,"Not for me"],[3,"It was OK"],[4,"Liked it"],[5,"Loved it"]];
+const RATEN=Object.fromEntries(RATES);
+const foodDraft={item:"",from:"",r:{0:0,1:0}};
 let foodF="all";
-const THUMB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-7c1.5 0 2.5 1 2 3l-.5 3H19a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/></svg>';
-const likeOf=(f,i)=>{const l=f.likes&&f.likes[i];if(l==="like"||l==="dislike")return l;return !f.likes&&(f.verdict==="like"||f.verdict==="dislike")?f.verdict:""};
-const mealOf=f=>MEALS[f.meal]?f.meal:"main";
+/* ratings are 1–5; older entries saved as like/dislike read as 4 and 2 */
+const rateOf=(f,i)=>{const l=f.likes&&f.likes[i];const n=Number(l);if(n>=1&&n<=5)return Math.round(n);if(l==="like")return 4;if(l==="dislike")return 2;
+  if(!f.likes){if(f.verdict==="like")return 4;if(f.verdict==="dislike")return 2}return 0};
+const liked=(f,i)=>rateOf(f,i)>=4;
+const rateCls=n=>n>=4?"hi":n===3?"mid":"lo";
+const skipped=(f,i)=>f.likes&&f.likes[i]==="skip";
+const MOUTHS={1:"M8 17.2c1.8-2.6 6.2-2.6 8 0",2:"M8.6 16.4c1.6-1.3 5.2-1.3 6.8 0",3:"M8.5 15.5h7",4:"M8.4 14.6c1.6 1.7 5.6 1.7 7.2 0",5:"M7.6 14c.6 3.4 8.2 3.4 8.8 0z"};
+const face=n=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><circle cx="9" cy="9.8" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="9.8" r="1.1" fill="currentColor" stroke="none"/><path d="'+MOUTHS[n]+'"'+(n===5?' fill="currentColor"':'')+'/></svg>';
+const NOPE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M6 18L18 6"/></svg>';
+function rateRow(i,name){const cur=foodDraft.r[i]||0;
+  return '<div class="rrow"><div class="rdiv"><span>'+esc(name)+'</span><small>'+(cur==="skip"?"Didn't try it":cur?esc(RATEN[cur]):'Pick a face')+'</small></div><div class="rscale" role="group" aria-label="'+esc(name)+'\'s verdict">'+
+    '<button type="button" class="rskip" data-act="frate" data-p="'+i+'" data-id="skip" aria-pressed="'+(cur==="skip")+'" aria-label="Didn\'t try it">'+NOPE+'<small>Didn\'t try</small></button>'+
+    RATES.map(([n,l])=>'<button type="button" class="r'+n+'" data-act="frate" data-p="'+i+'" data-id="'+n+'" aria-pressed="'+(cur===n)+'" aria-label="'+esc(l)+'">'+face(n)+'</button>').join("")+'</div></div>'}
 function renderFood(){
   const el=$("foodView");if(!el)return;
   const t=today(),P=travellers(),F=S.notes.filter(isFood);if(!foodDraft.from){const s=schedule().find(d=>d.date===t);foodDraft.from=s&&FOOD_PLACES.includes(s.place)?s.place:FOOD_PLACES[0]}
   let html='';
   if(!readOnly){
-    const froms=[...new Set(F.map(f=>f.from).filter(Boolean))].sort();
     html+='<form class="fadd" id="foodForm"><div class="eyebrow">Add something we ate</div>'+
       '<input id="food-item" value="'+esc(foodDraft.item)+'" placeholder="What was it? e.g. Masala dosa" aria-label="Food item" autocomplete="off">'+
       '<div class="hint">Where from</div><div class="seg" role="group" aria-label="Where from">'+FOOD_PLACES.map(p=>'<button type="button" data-act="ffrom" data-id="'+p+'" aria-pressed="'+(foodDraft.from===p)+'">'+p+'</button>').join("")+'</div>'+
-      '<div class="hint">Reviewer</div><div class="seg" role="group" aria-label="Reviewer">'+P.map((p,i)=>'<button type="button" data-act="fwho" data-id="'+i+'" aria-pressed="'+(foodDraft.who===String(i))+'">'+esc(p.name)+'</button>').join("")+'</div>'+
-      '<div class="seg" role="group" aria-label="Verdict">'+Object.entries(VERDICTS).map(([k,l])=>'<button type="button" class="'+k+'" data-act="fverd" data-id="'+k+'" aria-pressed="'+(foodDraft.verdict===k)+'">'+THUMB+l+'</button>').join("")+'</div>'+
-      '<button class="btn" type="submit">Add to log</button><div class="hint">Same dish from the same city? It adds the verdict to the existing row.</div></form>';
+      '<div class="rlegend2"><span>Didn\'t try</span><span>Hated it → Loved it</span></div>'+
+      P.map((p,i)=>rateRow(i,p.name)).join("")+
+      '<button class="btn" type="submit">Add to log</button><div class="hint">Same dish from the same city? It updates the existing row.</div></form>';
   }
-  if(!F.length){html+='<div class="empty"><h3>Nothing eaten yet</h3><div>Log each dish as you go: what it was, where it came from, and who liked it.</div></div>';el.innerHTML=html;return}
-  html+='<div class="fortiles"><div class="ft ft-both"><div class="eyebrow">Eaten</div><b>'+F.length+'</b></div>'+P.map((p,i)=>'<div class="ft ft-'+i+'"><div class="eyebrow">'+esc(p.name)+' liked</div><b>'+F.filter(f=>likeOf(f,i)==="like").length+'</b></div>').join("")+'</div>';
-  html+='<div class="chips" role="group" aria-label="Filter food">'+[["all","All"],["both","Both liked"],["l0",P[0].name+" liked"],["l1",P[1].name+" liked"]].map(([v,l])=>'<button type="button" class="chip" data-act="ffilt" data-id="'+v+'" aria-pressed="'+(foodF===v)+'">'+l+'</button>').join("")+'</div>';
-  const L=F.filter(f=>foodF==="all"||(foodF==="both"?likeOf(f,0)==="like"&&likeOf(f,1)==="like":foodF==="l0"?likeOf(f,0)==="like":foodF==="l1"?likeOf(f,1)==="like":true)).sort((a,b)=>(b.created||0)-(a.created||0));
+  if(!F.length){html+='<div class="empty"><h3>Nothing eaten yet</h3><div>Log each dish as you go: what it was, where it came from, and how you each felt about it.</div></div>';el.innerHTML=html;return}
+  const avg=i=>{const r=F.map(f=>rateOf(f,i)).filter(Boolean);return r.length?(r.reduce((a,b)=>a+b,0)/r.length).toFixed(1):"–"};
+  html+='<div class="fortiles"><div class="ft ft-both"><div class="eyebrow">Eaten</div><b>'+F.length+'</b></div>'+P.map((p,i)=>'<div class="ft ft-'+i+'"><div class="eyebrow">'+esc(p.name)+' liked</div><b>'+F.filter(f=>liked(f,i)).length+'</b><small>'+F.filter(f=>rateOf(f,i)).length+' tried</small></div>').join("")+'</div>';
+  html+='<div class="chips" role="group" aria-label="Filter food">'+[["all","All"],["both","Both liked"],["l0",P[0].name+" liked"],["l1",P[1].name+" liked"],["top","Best first"]].map(([v,l])=>'<button type="button" class="chip" data-act="ffilt" data-id="'+v+'" aria-pressed="'+(foodF===v)+'">'+esc(l)+'</button>').join("")+'</div>';
+  const sum=f=>rateOf(f,0)+rateOf(f,1);
+  let L=F.filter(f=>foodF==="both"?liked(f,0)&&liked(f,1):foodF==="l0"?liked(f,0):foodF==="l1"?liked(f,1):true);
+  L=L.sort(foodF==="top"?(a,b)=>sum(b)-sum(a)||(b.created||0)-(a.created||0):(a,b)=>(b.created||0)-(a.created||0));
   if(!L.length)html+='<div class="notice">Nothing matches this filter.</div>';
-  else{const cell=(f,i)=>{const v=likeOf(f,i);return '<span class="lcell">'+(v?'<span class="verd '+v+'" title="'+esc(P[i].name)+' '+VERDICTS[v].toLowerCase()+' it">'+THUMB+'</span>':'<span class="ldash" title="Not tried">–</span>')+'</span>'};
+  else{const cell=(f,i)=>{const v=rateOf(f,i);return '<span class="lcell">'+(v?'<span class="rbadge '+rateCls(v)+'" title="'+esc(P[i].name)+': '+esc(RATEN[v])+'" aria-label="'+esc(P[i].name)+': '+esc(RATEN[v])+'">'+face(v)+'</span>':skipped(f,i)?'<span class="rskipped">Didn\'t try</span>':'<span class="ldash" title="No verdict yet">–</span>')+'</span>'};
     html+='<ul class="list"><li class="food-row fhead"><span class="eyebrow">Dish</span>'+P.map(p=>'<span class="eyebrow lcell">'+esc(p.name)+'</span>').join("")+'</li>'+L.map(f=>'<li class="food-row" data-act="editfood" data-id="'+esc(f.id)+'" tabindex="0"><div style="min-width:0"><div class="t">'+esc(f.item||"Something tasty")+'</div><div class="m">'+(f.from?'<span>'+esc(f.from)+'</span>':'')+'</div></div>'+cell(f,0)+cell(f,1)+'</li>').join("")+'</ul>'}
   el.innerHTML=html;
 }
-function editFood(id){const x=S.notes.find(n=>n.id===id&&isFood(n));if(!x)return;const P=travellers(),LOPTS=[["","Not tried"],["like","Liked"],["dislike","Disliked"]];
-  openSheet({title:"Edit food",values:{...x,meal:mealOf(x),l0:likeOf(x,0),l1:likeOf(x,1)},fields:[{k:"item",l:"What was it"},{k:"from",l:"Where from",t:"select",o:(!x.from||FOOD_PLACES.includes(x.from)?FOOD_PLACES:[...FOOD_PLACES,x.from]).map(p=>[p,p])},
+function editFood(id){const x=S.notes.find(n=>n.id===id&&isFood(n));if(!x)return;const P=travellers(),LOPTS=[["0","No verdict yet"],["skip","Didn't try it"],...RATES.slice().reverse().map(([n,l])=>[String(n),l])];
+  const lv=i=>skipped(x,i)?"skip":String(rateOf(x,i));
+  openSheet({title:"Edit food",values:{...x,l0:lv(0),l1:lv(1)},fields:[{k:"item",l:"What was it"},{k:"from",l:"Where from",t:"select",o:(!x.from||FOOD_PLACES.includes(x.from)?FOOD_PLACES:[...FOOD_PLACES,x.from]).map(p=>[p,p])},
     [{k:"l0",l:P[0].name,t:"select",o:LOPTS},{k:"l1",l:P[1].name,t:"select",o:LOPTS}]],
-    onSave:v=>{if(!v.item)return;const {l0,l1,...r}=v;const n={...x,...r,likes:{0:l0,1:l1}};delete n.verdict;put("notes",n)},onDelete:()=>remove("notes",id)})}
+    onSave:v=>{if(!v.item)return;const {l0,l1,...r}=v;const n={...x,...r,likes:{0:l0==="skip"?"skip":Number(l0)||0,1:l1==="skip"?"skip":Number(l1)||0}};delete n.verdict;delete n.meal;put("notes",n)},onDelete:()=>remove("notes",id)})}
 document.addEventListener("submit",e=>{if(e.target.id!=="foodForm")return;e.preventDefault();
   const item=foodDraft.item.trim();if(!item){const i=$("food-item");if(i)i.focus();return}
   const key=s=>String(s||"").trim().toLowerCase(),ex=S.notes.find(n=>isFood(n)&&key(n.item)===key(item)&&key(n.from)===key(foodDraft.from));
-  if(ex){const likes={0:likeOf(ex,0),1:likeOf(ex,1)};likes[foodDraft.who]=foodDraft.verdict;const n={...ex,likes};delete n.verdict;put("notes",n)}
-  else put("notes",{id:uid(),kind:"food",item,from:foodDraft.from,likes:{0:"",1:"",[foodDraft.who]:foodDraft.verdict},date:today(),created:Date.now()});
-  foodDraft.item="";renderFood();const i=$("food-item");if(i)i.focus()});
+  if(ex){const likes={0:skipped(ex,0)?"skip":rateOf(ex,0),1:skipped(ex,1)?"skip":rateOf(ex,1)};[0,1].forEach(i=>{if(foodDraft.r[i])likes[i]=foodDraft.r[i]});const n={...ex,likes};delete n.verdict;put("notes",n)}
+  else put("notes",{id:uid(),kind:"food",item,from:foodDraft.from,likes:{0:foodDraft.r[0]||0,1:foodDraft.r[1]||0},date:today(),created:Date.now()});
+  foodDraft.item="";foodDraft.r={0:0,1:0};renderFood();const i=$("food-item");if(i)i.focus()});
 
 /* ---------- sheet editor ---------- */
 function openSheet({title,fields,values,onSave,onDelete,focus,after}){
@@ -1237,7 +1255,7 @@ function openSheet({title,fields,values,onSave,onDelete,focus,after}){
 /* ---------- events ---------- */
 function showTab(t){tab=t;
   document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===t));
-  ["days","book","money","diary","harass","food"].forEach(k=>$("p-"+k).hidden=k!==t);
+  ["days","money","diary","harass","food"].forEach(k=>$("p-"+k).hidden=k!==t);
   renderHero();
   try{localStorage.setItem("ind-th-tab3",t)}catch(e){}}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{showTab(b.dataset.tab);window.scrollTo({top:0})});
@@ -1297,9 +1315,8 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-act]");if
     case"hsel":hSel=id;renderHarass();break;
     case"hplus":bumpHarass(hSel,1);break;
     case"hminus":bumpHarass(hSel,-1);break;
-    case"fwho":foodDraft.who=id;renderFood();break;
+    case"frate":{const p=el.dataset.p,n=id==="skip"?"skip":Number(id);foodDraft.r[p]=foodDraft.r[p]===n?0:n;renderFood();break}
     case"ffrom":foodDraft.from=id;renderFood();break;
-    case"fverd":foodDraft.verdict=id;renderFood();break;
     case"ffilt":foodF=id;renderFood();break;
     case"editfood":editFood(id);break;
   }});
